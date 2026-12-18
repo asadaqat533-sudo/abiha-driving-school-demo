@@ -2347,9 +2347,13 @@ section{padding:88px 0;scroll-margin-top:78px}
     }
 
     const compact = cleaned.replace(/\s+/g, "");
+    // Resolve a postcode to its outward code before matching. This prevents
+    // IG1 from incorrectly matching IG11, while still accepting full postcodes.
+    const outwardMatch = compact.match(/^([A-Z]{1,2}\d[A-Z\d]?)(?:\d[A-Z]{2})?$/);
+    const outwardCode = outwardMatch ? outwardMatch[1] : compact;
     let matched = demoAreas.find((area) =>
       area.name.toUpperCase() === cleaned ||
-      area.prefixes.some((p) => compact.startsWith(p))
+      area.prefixes.includes(outwardCode)
     );
 
     if (matched) {
