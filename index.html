@@ -1,0 +1,2513 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Concept website demo (v3) for Abiha Driving School, showcasing calm automatic driving lessons in East London with clearly labelled illustrative placeholders.">
+<title>Abiha Driving School — Automatic Driving Lessons · East London (Demo v3)</title>
+<style>
+:root{
+  --chalk:#f7f6f1;
+  --paper:#ffffff;
+  --sage:#e6eee9;
+  --sage-soft:#eff4f1;
+  --sage-line:#cad8cf;
+  --rule:#dcd9d0;
+  --rule-soft:#eceae2;
+  --green:#173b32;
+  --green-mid:#225045;
+  --green-deep:#102923;
+  --ink:#1b2421;
+  --muted:#4a5752;
+  --amber:#e3a64b;
+  --amber-hover:#d49539;
+  --amber-ink:#12241f;
+  --amber-wash:#fbf2e1;
+  --amber-line:#e4cea1;
+  --amber-text:#65430b;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:24px;
+  --shadow-sm:0 2px 10px rgba(16,41,35,.045);
+  --shadow:0 16px 40px rgba(16,41,35,.09);
+  --shadow-lg:0 24px 56px rgba(16,41,35,.16);
+  --wrap:1160px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--chalk);
+  color:var(--ink);
+  font:16px/1.62 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Keyboard & focus accessibility */
+.skip-link{
+  position:absolute;
+  left:-9999px;
+  top:0;
+  z-index:100;
+  background:var(--green-deep);
+  color:#fff;
+  padding:12px 18px;
+  font-weight:700;
+  border-radius:0 0 10px 0;
+  text-decoration:none;
+}
+.skip-link:focus{left:0;outline:3px solid var(--amber);outline-offset:2px}
+:focus-visible{
+  outline:3px solid var(--amber);
+  outline-offset:3px;
+}
+
+/* Container & type helpers */
+.wrap{width:min(var(--wrap),calc(100% - 48px));margin-inline:auto}
+.serif{font-family:var(--serif)}
+.tabular{font-variant-numeric:tabular-nums}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+h1,h2,h3,h4{
+  margin:0;
+  color:var(--green);
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.09}
+h1{font-size:clamp(2.45rem,5vw,3.95rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.95rem,3.4vw,2.75rem)}
+h3{font-size:1.18rem;line-height:1.25;letter-spacing:-.015em}
+p{margin:0}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--green-mid);
+}
+.eyebrow::before{
+  content:"";
+  width:22px;
+  height:2px;
+  background:var(--amber);
+  border-radius:2px;
+  flex-shrink:0;
+}
+.eyebrow.light{color:var(--amber)}
+.eyebrow.light::before{background:var(--amber)}
+
+.section-head{
+  max-width:650px;
+  margin-bottom:44px;
+}
+.section-head.split{
+  max-width:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:28px;
+  flex-wrap:wrap;
+}
+.section-head.split > div{max-width:620px}
+.section-head h2{margin-top:12px}
+.section-head p{margin-top:14px;color:var(--muted);font-size:1.03rem;line-height:1.65}
+
+section{padding:88px 0;scroll-margin-top:78px}
+.band-paper{background:var(--paper);border-block:1px solid var(--rule-soft)}
+.band-sage{background:var(--sage);border-block:1px solid var(--sage-line)}
+.band-chalk{background:var(--chalk)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  padding:12px 24px;
+  border-radius:999px;
+  border:1.5px solid transparent;
+  font-size:.95rem;
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.btn:active{transform:translateY(0)}
+.btn-amber{
+  background:var(--amber);
+  color:var(--amber-ink);
+  box-shadow:0 4px 16px rgba(16,41,35,.18);
+}
+.btn-amber:hover{background:var(--amber-hover);transform:translateY(-1px)}
+.btn-green{
+  background:var(--green);
+  color:#fff;
+}
+.btn-green:hover{background:var(--green-mid);transform:translateY(-1px)}
+.btn-outline{
+  background:var(--paper);
+  border-color:var(--green);
+  color:var(--green);
+}
+.btn-outline:hover{background:var(--sage-soft);transform:translateY(-1px)}
+.btn-ghost-light{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.42);
+  color:#fff;
+  backdrop-filter:blur(4px);
+}
+.btn-ghost-light:hover{background:rgba(255,255,255,.18);border-color:#fff;transform:translateY(-1px)}
+.btn-sm{min-height:40px;padding:8px 16px;font-size:.86rem}
+
+/* Inline status badges */
+.demo-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--amber-wash);
+  border:1px solid var(--amber-line);
+  color:var(--amber-text);
+  font-size:.73rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  line-height:1.25;
+}
+.demo-pill::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#b8721d;
+  flex-shrink:0;
+}
+
+/* Top demo ribbon */
+.demo-banner{
+  background:var(--amber-wash);
+  border-bottom:1px solid var(--amber-line);
+  color:var(--amber-text);
+  font-size:.78rem;
+  font-weight:600;
+  line-height:1.4;
+  padding:8px 16px;
+  text-align:center;
+}
+.demo-banner strong{font-weight:800;color:#4f3305}
+
+/* Sticky Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(247,246,241,.94);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
+  transition:background-color .2s ease,box-shadow .2s ease;
+}
+.site-header.scrolled{
+  background:rgba(255,255,255,.97);
+  box-shadow:0 4px 18px rgba(16,41,35,.06);
+}
+.nav-bar{
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--green);
+  flex-shrink:0;
+}
+.brand-mark{
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{
+  font-family:var(--serif);
+  font-size:1.25rem;
+  font-weight:700;
+  letter-spacing:-.02em;
+  color:var(--green);
+}
+.brand-sub{
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:3px;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+.nav-links a{
+  font-size:.92rem;
+  font-weight:600;
+  color:var(--ink);
+  text-decoration:none;
+  padding:8px 2px;
+  position:relative;
+  transition:color .15s ease;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:3px;
+  height:2px;
+  background:var(--amber);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .18s ease;
+}
+.nav-links a:hover{color:var(--green)}
+.nav-links a:hover::after,.nav-links a[aria-current="true"]::after{transform:scaleX(1)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.nav-toggle{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:8px 14px;
+  border-radius:10px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  color:var(--green);
+  font-weight:700;
+  font-size:.88rem;
+  cursor:pointer;
+}
+.mobile-drawer-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(16,41,35,.45);
+  z-index:60;
+}
+.mobile-drawer-overlay.is-open{display:block}
+.mobile-drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  width:min(330px,88vw);
+  height:100dvh;
+  background:var(--paper);
+  z-index:70;
+  padding:22px 24px 32px;
+  display:flex;
+  flex-direction:column;
+  box-shadow:-12px 0 40px rgba(16,41,35,.18);
+  transform:translateX(102%);
+  transition:transform .24s ease;
+  overflow-y:auto;
+}
+.mobile-drawer.is-open{transform:translateX(0)}
+.drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--rule-soft);
+}
+.drawer-close{
+  min-width:44px;
+  min-height:44px;
+  border-radius:10px;
+  border:1px solid var(--rule);
+  background:var(--chalk);
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  font-size:1.35rem;
+  line-height:1;
+}
+.drawer-nav{
+  display:flex;
+  flex-direction:column;
+  margin-top:14px;
+}
+.drawer-nav a{
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  text-decoration:none;
+  font-size:1.05rem;
+  font-weight:600;
+  color:var(--green);
+  border-bottom:1px solid var(--rule-soft);
+}
+.drawer-nav a span{color:var(--muted);font-size:1.1rem}
+.drawer-foot{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.drawer-foot p{font-size:.82rem;color:var(--muted);line-height:1.45}
+
+/* Hero — full-bleed photographic editorial */
+.hero{
+  position:relative;
+  padding:0;
+  overflow:hidden;
+  background:var(--green-deep);
+  color:#fff;
+  border-bottom:1px solid var(--green-deep);
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+.hero-bg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:68% 58%;
+}
+.hero-scrim{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    linear-gradient(95deg,rgba(14,36,30,.94) 0%,rgba(16,41,35,.88) 40%,rgba(16,41,35,.52) 66%,rgba(16,41,35,.18) 100%),
+    linear-gradient(180deg,rgba(14,36,30,.28) 0%,rgba(14,36,30,0) 32%,rgba(14,36,30,.46) 100%);
+}
+.hero-inner{
+  position:relative;
+  z-index:2;
+  min-height:clamp(540px,72vh,680px);
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  align-items:end;
+  gap:40px;
+  padding:74px 0 68px;
+}
+.hero-copy{align-self:center;max-width:610px}
+.hero h1{color:#fff;margin:16px 0 20px}
+.hero-lead{
+  font-size:clamp(1.04rem,1.45vw,1.18rem);
+  line-height:1.62;
+  color:rgba(247,246,241,.92);
+  max-width:520px;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:32px;
+}
+.hero-note{
+  margin-top:18px;
+  font-size:.84rem;
+  color:rgba(247,246,241,.78);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.hero-note svg{flex-shrink:0;color:var(--amber)}
+.hero-aside{
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-end;
+}
+.hero-caption-card{
+  background:rgba(16,41,35,.78);
+  border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:14px;
+  padding:14px 18px;
+  max-width:300px;
+  color:rgba(255,255,255,.94);
+  font-size:.82rem;
+  line-height:1.45;
+}
+.hero-caption-card strong{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--amber);
+  margin-bottom:4px;
+}
+
+/* Commitments strip (truthful, zero fake claims) */
+.commitments{
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+  padding:26px 0;
+}
+.commitments-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+.commitment{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  padding-right:12px;
+}
+.commitment + .commitment{
+  border-left:1px solid var(--rule-soft);
+  padding-left:24px;
+}
+.commitment-icon{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:var(--sage);
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.commitment strong{
+  display:block;
+  font-size:.92rem;
+  color:var(--green);
+  line-height:1.25;
+}
+.commitment span{
+  display:block;
+  margin-top:3px;
+  font-size:.82rem;
+  color:var(--muted);
+  line-height:1.4;
+}
+
+/* Lesson journey cards */
+.journey-rail{position:relative}
+.journey-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:26px;
+}
+.lesson-card{
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.lesson-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+  border-color:#c4c9c0;
+}
+.lesson-photo{
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:var(--sage);
+}
+.lesson-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s ease;
+}
+.lesson-card:hover .lesson-photo img{transform:scale(1.03)}
+.stage-tag{
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:rgba(16,41,35,.9);
+  color:#fff;
+  font-size:.73rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:5px 11px;
+  border-radius:999px;
+  backdrop-filter:blur(4px);
+}
+.stage-tag em{
+  font-style:normal;
+  color:var(--amber);
+  margin-right:4px;
+}
+.photo-flag{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  background:rgba(16,41,35,.78);
+  color:rgba(255,255,255,.92);
+  font-size:.69rem;
+  font-weight:600;
+  letter-spacing:.02em;
+  padding:4px 9px;
+  border-radius:6px;
+}
+.lesson-body{
+  padding:24px 24px 26px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.lesson-body h3{font-family:var(--serif);font-size:1.38rem;font-weight:600;color:var(--green)}
+.lesson-body p{margin-top:10px;color:var(--muted);font-size:.94rem}
+.lesson-points{
+  margin:16px 0 0;
+  padding:14px 0 0;
+  border-top:1px solid var(--rule-soft);
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  font-size:.86rem;
+  color:var(--ink);
+}
+.lesson-points li{display:flex;align-items:flex-start;gap:8px}
+.lesson-points li::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--amber);
+  margin-top:8px;
+  flex-shrink:0;
+}
+
+/* Learner pathways row */
+.pathways{
+  margin-top:34px;
+  padding-top:34px;
+  border-top:1px dashed var(--rule);
+}
+.pathways-label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.pathways-label h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--green)}
+.pathways-label p{font-size:.9rem;color:var(--muted)}
+.pathway-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.pathway-card{
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:14px;
+  padding:20px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.pathway-card:hover{border-color:var(--green-mid);box-shadow:var(--shadow-sm)}
+.pathway-card strong{display:block;font-size:.98rem;color:var(--green);margin-bottom:6px}
+.pathway-card p{font-size:.85rem;color:var(--muted);line-height:1.5}
+.text-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.85rem;
+  font-weight:700;
+  color:var(--green);
+  text-decoration:none;
+  border:0;
+  background:none;
+  padding:2px 0;
+  cursor:pointer;
+  width:fit-content;
+}
+.text-link:hover{color:var(--green-mid);text-decoration:underline;text-underline-offset:4px}
+
+/* Instructor & Automatic Vehicle Introduction */
+.instructor-grid{
+  display:grid;
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+  gap:44px;
+  align-items:center;
+}
+.cabin-frame{
+  position:relative;
+  background:var(--paper);
+  border:1px solid var(--sage-line);
+  border-radius:var(--radius-lg);
+  padding:12px;
+  box-shadow:var(--shadow);
+}
+.cabin-img-wrap{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  background:var(--green-deep);
+}
+.cabin-img-wrap img{width:100%;height:100%;object-fit:cover}
+.cabin-caption{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px 8px 4px;
+  font-size:.82rem;
+  color:var(--muted);
+  line-height:1.45;
+}
+.cabin-caption strong{color:var(--green);font-size:.84rem}
+
+.instructor-card{
+  background:var(--paper);
+  border:1px solid var(--sage-line);
+  border-radius:var(--radius-lg);
+  padding:34px;
+  box-shadow:var(--shadow-sm);
+}
+.instructor-identity{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--rule-soft);
+}
+.portrait-placeholder{
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  background:var(--sage);
+  border:2px dashed #8da496;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  font-family:var(--serif);
+  font-size:1.35rem;
+  font-weight:700;
+  letter-spacing:-.02em;
+}
+.instructor-identity h2{
+  font-size:clamp(1.65rem,2.4vw,2.05rem);
+  margin:6px 0 4px;
+}
+.instructor-identity p{font-size:.86rem;color:var(--muted)}
+.instructor-copy{
+  margin-top:20px;
+  font-size:.98rem;
+  color:var(--ink);
+  line-height:1.68;
+}
+.spec-list{
+  margin:22px 0 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.spec-item{
+  background:var(--chalk);
+  border:1px solid var(--rule-soft);
+  border-radius:12px;
+  padding:12px 14px;
+}
+.spec-item dt{
+  font-size:.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:var(--muted);
+}
+.spec-item dd{
+  margin:4px 0 0;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--amber-text);
+}
+.instructor-foot{
+  margin-top:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+/* Pricing */
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  align-items:stretch;
+}
+.price-card{
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:var(--radius-lg);
+  padding:32px 28px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.price-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.price-card.featured{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+  box-shadow:var(--shadow-lg);
+  transform:translateY(-8px);
+}
+.price-card.featured:hover{transform:translateY(-11px)}
+.price-card.featured h3,.price-card.featured .price-amount{color:#fff}
+.price-card.featured .price-unit,.price-card.featured .price-desc,.price-card.featured .price-features li{color:rgba(247,246,241,.86)}
+.price-card.featured .price-divider{border-color:rgba(255,255,255,.16)}
+.price-card.featured .price-flag{
+  background:rgba(227,166,75,.16);
+  border-color:rgba(227,166,75,.48);
+  color:#f7d59b;
+}
+.price-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:28px;
+  margin-bottom:14px;
+}
+.price-tier{
+  font-size:.76rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--muted);
+}
+.price-card.featured .price-tier{color:var(--amber)}
+.price-badge{
+  background:var(--amber);
+  color:var(--amber-ink);
+  font-size:.7rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:4px 10px;
+  border-radius:999px;
+}
+.price-card h3{font-family:var(--serif);font-size:1.55rem;font-weight:600}
+.price-amount{
+  margin-top:16px;
+  font-family:var(--serif);
+  font-size:3rem;
+  font-weight:700;
+  line-height:1;
+  color:var(--green);
+  letter-spacing:-.03em;
+}
+.price-amount sup{font-size:1.5rem;font-family:var(--sans);font-weight:700;vertical-align:super;margin-right:2px}
+.price-unit{
+  margin-top:8px;
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--muted);
+}
+.price-desc{
+  margin-top:12px;
+  font-size:.93rem;
+  color:var(--muted);
+  line-height:1.55;
+}
+.price-divider{
+  margin:22px 0;
+  border:0;
+  border-top:1px solid var(--rule-soft);
+}
+.price-features{
+  list-style:none;
+  padding:0;
+  margin:0 0 26px;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  font-size:.9rem;
+  color:var(--ink);
+  flex:1;
+}
+.price-features li{display:flex;align-items:flex-start;gap:10px}
+.price-features li svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;color:var(--green-mid)}
+.price-card.featured .price-features li svg{color:var(--amber)}
+.price-card .btn{width:100%}
+.price-flag{
+  margin-top:14px;
+  padding:7px 10px;
+  border-radius:8px;
+  background:var(--amber-wash);
+  border:1px solid var(--amber-line);
+  color:var(--amber-text);
+  font-size:.74rem;
+  font-weight:700;
+  text-align:center;
+}
+.pricing-disclaimer{
+  margin-top:28px;
+  background:var(--chalk);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--amber);
+  border-radius:12px;
+  padding:16px 20px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:.88rem;
+  color:var(--muted);
+}
+.pricing-disclaimer strong{color:var(--green)}
+
+/* Booking steps timeline */
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+  position:relative;
+}
+.steps-grid::before{
+  content:"";
+  position:absolute;
+  top:26px;
+  left:48px;
+  right:48px;
+  height:2px;
+  border-top:2px dashed #bec6bc;
+  z-index:0;
+}
+.step-item{position:relative;z-index:1}
+.step-num{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:var(--green);
+  color:var(--amber);
+  display:grid;
+  place-items:center;
+  font-family:var(--serif);
+  font-size:1.25rem;
+  font-weight:700;
+  margin-bottom:20px;
+  border:5px solid var(--chalk);
+  box-shadow:0 4px 16px rgba(16,41,35,.12);
+}
+.step-item h3{font-family:var(--serif);font-size:1.38rem;font-weight:600;margin-bottom:8px}
+.step-item p{font-size:.94rem;color:var(--muted);max-width:320px}
+
+/* Areas & Interactive Postcode Checker + SVG Map */
+.areas-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+  gap:40px;
+  align-items:center;
+}
+.checker-card{
+  background:var(--paper);
+  border:1px solid var(--sage-line);
+  border-radius:var(--radius-lg);
+  padding:30px;
+  box-shadow:var(--shadow-sm);
+}
+.checker-card h3{font-family:var(--serif);font-size:1.45rem;font-weight:600}
+.checker-card > p{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.postcode-form{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+.postcode-form input{
+  flex:1;
+  min-width:0;
+  min-height:48px;
+  padding:11px 15px;
+  border-radius:12px;
+  border:1.5px solid #bdc9c2;
+  background:#fbfcfa;
+  font-size:1rem;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.postcode-form input::placeholder{text-transform:none;letter-spacing:0;color:#66756f}
+.postcode-form input:focus{border-color:var(--green);background:#fff;outline:0;box-shadow:0 0 0 3px rgba(227,166,75,.35)}
+.postcode-result{
+  margin-top:14px;
+  padding:13px 15px;
+  border-radius:12px;
+  font-size:.88rem;
+  line-height:1.5;
+  display:none;
+}
+.postcode-result.visible{display:block}
+.postcode-result.match{
+  background:var(--sage-soft);
+  border:1px solid var(--sage-line);
+  color:var(--green);
+}
+.postcode-result.unknown{
+  background:var(--amber-wash);
+  border:1px solid var(--amber-line);
+  color:var(--amber-text);
+}
+.postcode-result .result-actions{margin-top:8px}
+.area-chips{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid var(--rule-soft);
+}
+.area-chips-label{
+  display:block;
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+.chip-list{display:flex;flex-wrap:wrap;gap:9px}
+.area-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:40px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:var(--chalk);
+  border:1px solid var(--rule);
+  color:var(--green);
+  font-size:.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.area-chip:hover,.area-chip.is-active{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+.area-chip small{
+  font-size:.75rem;
+  opacity:.72;
+  font-variant-numeric:tabular-nums;
+}
+
+.map-card{
+  background:var(--paper);
+  border:1px solid var(--sage-line);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.map-card svg{width:100%;height:auto;display:block;border-radius:14px}
+.map-node{cursor:pointer}
+.map-node .node-ring{transition:r .18s ease,fill .18s ease,stroke .18s ease}
+.map-node:hover .node-ring,.map-node.is-active .node-ring{
+  fill:#e3a64b;
+  stroke:#173b32;
+}
+.map-node:focus-visible{outline:none}
+.map-node:focus-visible .node-ring{stroke:#e3a64b;stroke-width:4}
+.map-caption{
+  margin-top:14px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  font-size:.79rem;
+  color:var(--muted);
+  padding-inline:4px;
+}
+
+/* Enquiry Section */
+.enquiry-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  gap:44px;
+  align-items:start;
+}
+.enquiry-info h2{margin-top:12px}
+.enquiry-info > p{margin-top:14px;font-size:1rem;color:var(--muted);line-height:1.65}
+.privacy-box{
+  margin-top:26px;
+  background:var(--amber-wash);
+  border:1px solid var(--amber-line);
+  border-radius:14px;
+  padding:18px 20px;
+  color:var(--amber-text);
+  font-size:.88rem;
+  line-height:1.55;
+}
+.privacy-box strong{display:block;color:#4f3305;margin-bottom:4px;font-size:.9rem}
+.contact-placeholders{
+  margin-top:24px;
+  border-top:1px solid var(--rule-soft);
+  padding-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.contact-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  font-size:.88rem;
+  padding-bottom:10px;
+  border-bottom:1px dashed var(--rule-soft);
+}
+.contact-row span{color:var(--muted);font-weight:600}
+.contact-row code{
+  font-family:var(--sans);
+  font-weight:700;
+  color:var(--green);
+  background:var(--chalk);
+  padding:4px 9px;
+  border-radius:6px;
+  border:1px solid var(--rule-soft);
+  font-size:.82rem;
+}
+
+.form-card{
+  background:var(--chalk);
+  border:1px solid var(--rule);
+  border-radius:var(--radius-lg);
+  padding:34px;
+  box-shadow:var(--shadow-sm);
+  scroll-margin-top:90px;
+}
+.form-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:18px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--rule);
+}
+.form-card-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:600}
+.transmission-lock{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--sage);
+  border:1px solid var(--sage-line);
+  color:var(--green);
+  font-size:.76rem;
+  font-weight:700;
+  padding:5px 11px;
+  border-radius:999px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.86rem;font-weight:700;color:var(--green)}
+.field label .opt{font-weight:500;color:var(--muted)}
+.field input,.field select,.field textarea{
+  width:100%;
+  min-height:48px;
+  padding:11px 14px;
+  border-radius:11px;
+  border:1.5px solid #c2cbc5;
+  background:var(--paper);
+  font-size:1rem;
+  color:var(--ink);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:0;
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(227,166,75,.35);
+}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{
+  border-color:#a1352b;
+  background:#fffafa;
+}
+.field-error{
+  font-size:.79rem;
+  font-weight:600;
+  color:#8f2b22;
+  min-height:1em;
+}
+.form-actions{
+  margin-top:22px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.form-disclaimer{
+  margin-top:14px;
+  font-size:.79rem;
+  color:var(--muted);
+  line-height:1.45;
+}
+.form-status{
+  display:none;
+  margin-top:18px;
+  padding:16px 18px;
+  border-radius:12px;
+  background:var(--sage);
+  border:1px solid var(--green-mid);
+  color:var(--green-deep);
+  font-size:.9rem;
+  line-height:1.55;
+}
+.form-status.visible{display:block}
+.form-status strong{display:block;font-size:.95rem;margin-bottom:6px}
+.form-status ul{margin:8px 0 0;padding-left:18px;font-size:.86rem}
+
+/* FAQ */
+.faq-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+  gap:44px;
+  align-items:start;
+}
+.faq-intro h2{margin-top:12px}
+.faq-intro p{margin-top:14px;color:var(--muted);font-size:.96rem;line-height:1.65}
+.faq-intro .btn{margin-top:22px}
+.faq-list{
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.faq-list details + details{border-top:1px solid var(--rule-soft)}
+.faq-list summary{
+  list-style:none;
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  font-weight:700;
+  font-size:1rem;
+  color:var(--green);
+  cursor:pointer;
+  transition:background-color .15s ease;
+}
+.faq-list summary:hover{background:var(--chalk)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{
+  content:"+";
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--sage);
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-size:1.15rem;
+  font-weight:600;
+  flex-shrink:0;
+  transition:transform .18s ease,background-color .18s ease;
+}
+.faq-list details[open] summary{background:var(--chalk);border-bottom:1px solid var(--rule-soft)}
+.faq-list details[open] summary::after{
+  content:"−";
+  background:var(--green);
+  color:var(--amber);
+}
+.faq-answer{
+  padding:16px 24px 22px;
+  color:var(--muted);
+  font-size:.94rem;
+  line-height:1.65;
+}
+
+/* Closing Banner + Footer */
+.closing-cta{
+  background:var(--green);
+  color:#fff;
+  padding:64px 0;
+  border-top:1px solid var(--green-mid);
+}
+.closing-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:32px;
+  flex-wrap:wrap;
+}
+.closing-inner h2{color:#fff;margin-top:10px;max-width:560px}
+.closing-inner p{color:rgba(247,246,241,.84);margin-top:10px;max-width:520px;font-size:.98rem}
+.closing-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+.site-footer{
+  background:var(--green-deep);
+  color:#d2ddd8;
+  padding:52px 0 34px;
+  font-size:.88rem;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.35fr .8fr 1.15fr;
+  gap:40px;
+  padding-bottom:32px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.footer-brand .brand-name{color:#fff}
+.footer-brand .brand-sub{color:rgba(210,221,216,.72)}
+.footer-desc{margin-top:14px;color:rgba(210,221,216,.84);max-width:340px;line-height:1.6}
+.footer-col h4{
+  color:#fff;
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.footer-links{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.footer-links a{
+  color:#dce6e1;
+  text-decoration:none;
+  width:fit-content;
+}
+.footer-links a:hover{color:var(--amber);text-decoration:underline;text-underline-offset:3px}
+.footer-note-box{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  padding:16px 18px;
+  line-height:1.55;
+  color:rgba(220,230,225,.88);
+  font-size:.83rem;
+}
+.footer-note-box strong{color:var(--amber);display:block;margin-bottom:4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.footer-bottom{
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  gap:14px 24px;
+  flex-wrap:wrap;
+  font-size:.79rem;
+  color:rgba(210,221,216,.74);
+}
+
+/* Mobile Sticky Action Bar */
+.mobile-sticky{
+  display:none;
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:45;
+  background:rgba(255,255,255,.97);
+  border-top:1px solid var(--rule);
+  box-shadow:0 -6px 24px rgba(16,41,35,.1);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  gap:10px;
+}
+.mobile-sticky .btn{flex:1;min-height:44px;padding:10px 14px;font-size:.88rem}
+
+/* Responsive Breakpoints */
+@media(max-width:1024px){
+  .nav-links{gap:20px}
+  .commitments-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+  .commitment:nth-child(3){border-left:0;padding-left:0}
+  .journey-grid{gap:20px}
+  .pathway-grid{grid-template-columns:repeat(2,1fr)}
+  .instructor-grid,.areas-grid,.enquiry-layout,.faq-layout{grid-template-columns:1fr;gap:32px}
+  .pricing-grid{gap:18px}
+  .price-card.featured{transform:none}
+  .price-card.featured:hover{transform:translateY(-3px)}
+}
+
+@media(max-width:860px){
+  .nav-links,.nav-actions .btn{display:none}
+  .nav-toggle{display:inline-flex}
+  .hero-inner{grid-template-columns:1fr;min-height:500px;padding:64px 0 46px;gap:28px}
+  .hero-aside{justify-content:flex-start}
+  .hero-scrim{
+    background:
+      linear-gradient(180deg,rgba(14,36,30,.9) 0%,rgba(16,41,35,.82) 55%,rgba(16,41,35,.68) 100%);
+  }
+  .journey-grid,.pricing-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr;gap:26px}
+  .steps-grid::before{
+    top:26px;bottom:26px;left:25px;right:auto;width:2px;height:auto;
+    border-top:0;border-left:2px dashed #bec6bc;
+  }
+  .step-item{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start}
+  .step-num{margin-bottom:0}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-grid > div:first-child{grid-column:1/-1}
+}
+
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  section{padding:60px 0}
+  body{padding-bottom:68px}
+  .mobile-sticky{display:flex}
+  .demo-banner{font-size:.72rem;padding:8px 12px}
+  .nav-bar{min-height:66px}
+  .hero-inner{padding:52px 0 38px;min-height:460px}
+  .hero-bg img{object-position:74% 62%}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .hero-caption-card{max-width:100%}
+  .commitments-grid{grid-template-columns:1fr;gap:16px}
+  .commitment,.commitment + .commitment{border-left:0;padding-left:0;padding-right:0}
+  .pathway-grid{grid-template-columns:1fr}
+  .instructor-card,.checker-card,.form-card,.price-card{padding:24px 20px}
+  .spec-list,.form-grid{grid-template-columns:1fr}
+  .postcode-form{flex-direction:column}
+  .postcode-form .btn{width:100%}
+  .form-actions .btn{width:100%}
+  .contact-row{flex-direction:column;align-items:flex-start;gap:4px}
+  .closing-cta{padding:48px 0}
+  .closing-actions{width:100%;flex-direction:column}
+  .closing-actions .btn{width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  .faq-list summary{padding:17px 18px;font-size:.95rem}
+  .faq-answer{padding:14px 18px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="demo-banner" role="region" aria-label="Demo status notice">
+  <strong>Website concept demo (v3)</strong> · Illustrative photos, rates and East London areas only. No real bookings, payments or enquiries are processed.
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="#top" aria-label="Abiha Driving School — home">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#173b32"/>
+        <path d="M11 31L18.2 10.5C18.7 9.1 21.3 9.1 21.8 10.5L29 31" stroke="#f7f6f1" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M20 15.5V19.5M20 23.5V27.5" stroke="#e3a64b" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="20" cy="31" r="1.6" fill="#e3a64b"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Abiha</span>
+        <span class="brand-sub">Driving School</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#lessons">Lessons</a>
+      <a href="#instructor">Instructor</a>
+      <a href="#prices">Prices</a>
+      <a href="#areas">Areas</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-green btn-sm" href="#enquiry">Make an enquiry</a>
+      <button class="nav-toggle" type="button" id="menu-open" aria-controls="mobile-drawer" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer-overlay" id="drawer-overlay" hidden></div>
+<aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+  <div class="drawer-head">
+    <span class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#173b32"/>
+        <path d="M11 31L18.2 10.5C18.7 9.1 21.3 9.1 21.8 10.5L29 31" stroke="#f7f6f1" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M20 15.5V19.5M20 23.5V27.5" stroke="#e3a64b" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="20" cy="31" r="1.6" fill="#e3a64b"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Abiha</span>
+        <span class="brand-sub">Driving School</span>
+      </span>
+    </span>
+    <button class="drawer-close" type="button" id="menu-close" aria-label="Close navigation menu">&times;</button>
+  </div>
+  <nav class="drawer-nav" aria-label="Mobile navigation">
+    <a href="#lessons">Lessons <span aria-hidden="true">&rarr;</span></a>
+    <a href="#instructor">Instructor &amp; Car <span aria-hidden="true">&rarr;</span></a>
+    <a href="#prices">Demo Prices <span aria-hidden="true">&rarr;</span></a>
+    <a href="#areas">Areas Checker <span aria-hidden="true">&rarr;</span></a>
+    <a href="#faq">FAQs <span aria-hidden="true">&rarr;</span></a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-amber" href="#enquiry">Make an enquiry</a>
+    <p>Demo mode: enquiries are inactive and nothing is sent or stored. All unconfirmed details are labelled as placeholders.</p>
+  </div>
+</aside>
+
+<main id="main-content">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjgwIDcyMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2siIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjZmUzZWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNmVmZTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTI4MCIgaGVpZ2h0PSI3MjAiIGZpbGw9InVybCgjc2spIi8+PGNpcmNsZSBjeD0iMTAwMCIgY3k9IjE1MCIgcj0iNjAiIGZpbGw9IiNmYmU1YjAiIG9wYWNpdHk9Ii44Ii8+PHJlY3QgeD0iLTIwIiB5PSIyODAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTUwIiBmaWxsPSIjYjU2NDRhIi8+PHBvbHlnb24gcG9pbnRzPSItMjQsMjgwIDQ1LjAsMjQ2IDExNCwyODAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSItNC4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1NS4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSItNC4wIiB5PSIzNjUuMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1NS4wIiB5PSIzNjUuMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzNi4wIiB5PSIzOTYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzE3M2IzMiIvPjxyZWN0IHg9IjExNiIgeT0iMjgwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2E5NTczZiIvPjxwb2x5Z29uIHBvaW50cz0iMTEyLDI4MCAxODEuMCwyNDYgMjUwLDI4MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjEzMi4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxOTEuMCIgeT0iMjk4LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMTMyLjAiIHk9IjM2NS4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjE5MS4wIiB5PSIzNjUuMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxNzIuMCIgeT0iMzk2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSIyNTIiIHk9IjI4MCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiNjNDdhNWEiLz48cG9seWdvbiBwb2ludHM9IjI0OCwyODAgMzE3LjAsMjQ2IDM4NiwyODAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSIyNjguMCIgeT0iMjk4LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMzI3LjAiIHk9IjI5OC4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjI2OC4wIiB5PSIzNjUuMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzMjcuMCIgeT0iMzY1LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMzA4LjAiIHk9IjM5NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjM0IiBmaWxsPSIjMTczYjMyIi8+PHJlY3QgeD0iMzg4IiB5PSIyODAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTUwIiBmaWxsPSIjOWM1YTQ1Ii8+PHBvbHlnb24gcG9pbnRzPSIzODQsMjgwIDQ1My4wLDI0NiA1MjIsMjgwIiBmaWxsPSIjNWI0YTQ2Ii8+PHJlY3QgeD0iNDA0LjAiIHk9IjI5OC4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjQ2My4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI0MDQuMCIgeT0iMzY1LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNDYzLjAiIHk9IjM2NS4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjQ0NC4wIiB5PSIzOTYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzE3M2IzMiIvPjxyZWN0IHg9IjUyNCIgeT0iMjgwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2I1NjQ0YSIvPjxwb2x5Z29uIHBvaW50cz0iNTIwLDI4MCA1ODkuMCwyNDYgNjU4LDI4MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjU0MC4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1OTkuMCIgeT0iMjk4LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNTQwLjAiIHk9IjM2NS4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjU5OS4wIiB5PSIzNjUuMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1ODAuMCIgeT0iMzk2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI2NjAiIHk9IjI4MCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiNhOTU3M2YiLz48cG9seWdvbiBwb2ludHM9IjY1NiwyODAgNzI1LjAsMjQ2IDc5NCwyODAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSI2NzYuMCIgeT0iMjk4LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNzM1LjAiIHk9IjI5OC4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjY3Ni4wIiB5PSIzNjUuMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI3MzUuMCIgeT0iMzY1LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNzE2LjAiIHk9IjM5NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjM0IiBmaWxsPSIjMTczYjMyIi8+PHJlY3QgeD0iNzk2IiB5PSIyODAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTUwIiBmaWxsPSIjYzQ3YTVhIi8+PHBvbHlnb24gcG9pbnRzPSI3OTIsMjgwIDg2MS4wLDI0NiA5MzAsMjgwIiBmaWxsPSIjNWI0YTQ2Ii8+PHJlY3QgeD0iODEyLjAiIHk9IjI5OC4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9Ijg3MS4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI4MTIuMCIgeT0iMzY1LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iODcxLjAiIHk9IjM2NS4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9Ijg1Mi4wIiB5PSIzOTYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzE3M2IzMiIvPjxyZWN0IHg9IjkzMiIgeT0iMjgwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzljNWE0NSIvPjxwb2x5Z29uIHBvaW50cz0iOTI4LDI4MCA5OTcuMCwyNDYgMTA2NiwyODAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSI5NDguMCIgeT0iMjk4LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMTAwNy4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI5NDguMCIgeT0iMzY1LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMTAwNy4wIiB5PSIzNjUuMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI5ODguMCIgeT0iMzk2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSIxMDY4IiB5PSIyODAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTUwIiBmaWxsPSIjYjU2NDRhIi8+PHBvbHlnb24gcG9pbnRzPSIxMDY0LDI4MCAxMTMzLjAsMjQ2IDEyMDIsMjgwIiBmaWxsPSIjNWI0YTQ2Ii8+PHJlY3QgeD0iMTA4NC4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxMTQzLjAiIHk9IjI5OC4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjEwODQuMCIgeT0iMzY1LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMTE0My4wIiB5PSIzNjUuMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxMTI0LjAiIHk9IjM5NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjM0IiBmaWxsPSIjMTczYjMyIi8+PHJlY3QgeD0iMTIwNCIgeT0iMjgwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2E5NTczZiIvPjxwb2x5Z29uIHBvaW50cz0iMTIwMCwyODAgMTI2OS4wLDI0NiAxMzM4LDI4MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjEyMjAuMCIgeT0iMjk4LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMTI3OS4wIiB5PSIyOTguMCIgd2lkdGg9IjMyLjUiIGhlaWdodD0iMzUuNzE0Mjg1NzE0Mjg1NzE1IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxMjIwLjAiIHk9IjM2NS4wIiB3aWR0aD0iMzIuNSIgaGVpZ2h0PSIzNS43MTQyODU3MTQyODU3MTUiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjEyNzkuMCIgeT0iMzY1LjAiIHdpZHRoPSIzMi41IiBoZWlnaHQ9IjM1LjcxNDI4NTcxNDI4NTcxNSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMTI2MC4wIiB5PSIzOTYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzE3M2IzMiIvPjxyZWN0IHk9IjQzMCIgd2lkdGg9IjEyODAiIGhlaWdodD0iNDAiIGZpbGw9IiM5YWE1OWQiLz48cmVjdCB5PSI0NzAiIHdpZHRoPSIxMjgwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iIzViNjU2MCIvPjxyZWN0IHk9IjQ3MCIgd2lkdGg9IjEyODAiIGhlaWdodD0iNiIgZmlsbD0iI2Q5ZDZjYiIvPjxyZWN0IHg9IjIwIiB5PSI2MDAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iI2YxZWRlMCIgb3BhY2l0eT0iLjg1Ii8+PHJlY3QgeD0iMjIwIiB5PSI2MDAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iI2YxZWRlMCIgb3BhY2l0eT0iLjg1Ii8+PHJlY3QgeD0iNDIwIiB5PSI2MDAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iI2YxZWRlMCIgb3BhY2l0eT0iLjg1Ii8+PHJlY3QgeD0iNjIwIiB5PSI2MDAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iI2YxZWRlMCIgb3BhY2l0eT0iLjg1Ii8+PHJlY3QgeD0iODIwIiB5PSI2MDAiIHdpZHRoPSI5MCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iI2YxZWRlMCIgb3BhY2l0eT0iLjg1Ii8+PHJlY3QgeD0iMTAyMCIgeT0iNjAwIiB3aWR0aD0iOTAiIGhlaWdodD0iOCIgcng9IjMiIGZpbGw9IiNmMWVkZTAiIG9wYWNpdHk9Ii44NSIvPjxyZWN0IHg9IjEyMjAiIHk9IjYwMCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjgiIHJ4PSIzIiBmaWxsPSIjZjFlZGUwIiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSIxMTQuNCIgeT0iNDE0LjAiIHdpZHRoPSIxMS4yIiBoZWlnaHQ9IjU2LjAiIGZpbGw9IiM1YTQ2MzAiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIzODYuMCIgcj0iNDcuNTk5OTk5OTk5OTk5OTk0IiBmaWxsPSIjNGY3YTVjIi8+PGNpcmNsZSBjeD0iODkuMiIgY3k9IjQwNS42IiByPSIzMC43OTk5OTk5OTk5OTk5OTciIGZpbGw9IiM1ZThiNjkiLz48Y2lyY2xlIGN4PSIxNTMuNiIgY3k9IjQwMi44IiByPSIzMy41OTk5OTk5OTk5OTk5OTQiIGZpbGw9IiM0NTZlNTIiLz48cmVjdCB4PSIxMTc0LjgiIHk9IjQxOC4wIiB3aWR0aD0iMTAuNCIgaGVpZ2h0PSI1Mi4wIiBmaWxsPSIjNWE0NjMwIi8+PGNpcmNsZSBjeD0iMTE4MCIgY3k9IjM5Mi4wIiByPSI0NC4yIiBmaWxsPSIjNGY3YTVjIi8+PGNpcmNsZSBjeD0iMTE1MS40IiBjeT0iNDEwLjIiIHI9IjI4LjYiIGZpbGw9IiM1ZThiNjkiLz48Y2lyY2xlIGN4PSIxMjExLjIiIGN5PSI0MDcuNiIgcj0iMzEuMjAwMDAwMDAwMDAwMDAzIiBmaWxsPSIjNDU2ZTUyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTMwIDU2MCkgc2NhbGUoMS4xNSkiPjxlbGxpcHNlIGN4PSIwIiBjeT0iNjIiIHJ4PSIxNTAiIHJ5PSIxMCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjE4Ii8+PHBhdGggZD0iTS0xNDAgNTAgTC0xNDAgMTAgUS0xMzYgLTQgLTExMCAtOCBMLTcwIC0xMiBRLTUwIC00OCAtMTAgLTUwIEw2MCAtNTAgUTk1IC00OCAxMTAgLTEyIEwxMzUgLTYgUTE0OCAwIDE0OCAxNCBMMTQ4IDUwIFoiIGZpbGw9IiNjOWNlZDEiLz48cGF0aCBkPSJNLTU4IC0xMCBRLTQyIC00MCAtOCAtNDIgTDIwIC00MiBMMjAgLTEwIFoiIGZpbGw9IiM4ZmIwYmQiLz48cGF0aCBkPSJNMzAgLTQyIEw1OCAtNDIgUTg0IC00MCA5NiAtMTAgTDMwIC0xMCBaIiBmaWxsPSIjOGZiMGJkIi8+PHJlY3QgeD0iLTE0MCIgeT0iNDAiIHdpZHRoPSIyODgiIGhlaWdodD0iMTAiIGZpbGw9IiM4YTkyOTYiLz48Y2lyY2xlIGN4PSItODIiIGN5PSI1MiIgcj0iMjYiIGZpbGw9IiMxYjI0MjEiLz48Y2lyY2xlIGN4PSItODIiIGN5PSI1MiIgcj0iMTIiIGZpbGw9IiNiOWJmYzIiLz48Y2lyY2xlIGN4PSI4OCIgY3k9IjUyIiByPSIyNiIgZmlsbD0iIzFiMjQyMSIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iNTIiIHI9IjEyIiBmaWxsPSIjYjliZmMyIi8+PHJlY3QgeD0iMTM2IiB5PSI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIzIiBmaWxsPSIjZjZkOThhIi8+PC9nPjwvc3ZnPg==" alt="" width="1280" height="720" fetchpriority="high">
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow light">Automatic driving lessons &middot; East London</div>
+        <h1>Calm, structured automatic lessons built around your pace.</h1>
+        <p class="lead hero-lead">Clear guidance, patient support and step-by-step practice on everyday roads—from your very first session through to test preparation.</p>
+        <div class="hero-actions">
+          <a class="btn btn-amber" href="#enquiry">Ask about a first lesson</a>
+          <a class="btn btn-ghost-light" href="#lessons">See how lessons work</a>
+        </div>
+        <p class="hero-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>No booking commitment required &middot; Demo preview with illustrative rates and areas.</span>
+        </p>
+      </div>
+      <div class="hero-aside">
+        <div class="hero-caption-card">
+          <strong>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
+            Illustrative Demo Photo
+          </strong>
+          Concept visual of calm East London residential driving. Replace with approved Abiha Driving School photography before launch.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUTHFUL COMMITMENTS STRIP -->
+  <div class="commitments" aria-label="Core lesson principles">
+    <div class="wrap commitments-grid">
+      <div class="commitment">
+        <div class="commitment-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div>
+          <strong>Calm, steady pacing</strong>
+          <span>Tailored lesson focus agreed with you before setting off</span>
+        </div>
+      </div>
+      <div class="commitment">
+        <div class="commitment-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6M12 9v6"/></svg>
+        </div>
+        <div>
+          <strong>Automatic-focused demo</strong>
+          <span>No clutch or gears—written for automatic tuition</span>
+        </div>
+      </div>
+      <div class="commitment">
+        <div class="commitment-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <strong>Ask before you book</strong>
+          <span>Low-pressure enquiry to check availability and rates</span>
+        </div>
+      </div>
+      <div class="commitment">
+        <div class="commitment-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <strong>No fabricated claims</strong>
+          <span>Unconfirmed details clearly flagged as placeholders</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON JOURNEY & PATHWAYS -->
+  <section class="band-chalk" id="lessons">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <div class="eyebrow">The lessons</div>
+          <h2>Build real confidence, one stage at a time.</h2>
+          <p>Whether you are stepping into the driver's seat for the first time or returning after a break, sessions are structured around the skills that matter most to you. Your exact starting point is always agreed directly with the instructor.</p>
+        </div>
+        <span class="demo-pill">Illustrative curriculum &amp; photos</span>
+      </div>
+
+      <div class="journey-grid">
+        <article class="lesson-card">
+          <div class="lesson-photo">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3ODAgNTg1IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzayIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2NmZTNlYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2ZWZlMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI3ODAiIGhlaWdodD0iNTg1IiBmaWxsPSJ1cmwoI3NrKSIvPjxyZWN0IHg9Ii0xMCIgeT0iMjAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2I1NjQ0YSIvPjxwb2x5Z29uIHBvaW50cz0iLTE0LDIwMCA0MC4wLDE2NiA5NCwyMDAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSI2LjAiIHk9IjIxOC4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMy44MDk1MjM4MDk1MjM4MSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNTAuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2LjAiIHk9IjI2MC4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMy44MDk1MjM4MDk1MjM4MSIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNTAuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzMS4wIiB5PSIyNjYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzE3M2IzMiIvPjxyZWN0IHg9Ijk2IiB5PSIyMDAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjYTk1NzNmIi8+PHBvbHlnb24gcG9pbnRzPSI5MiwyMDAgMTQ2LjAsMTY2IDIwMCwyMDAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSIxMTIuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxNTYuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxMTIuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxNTYuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxMzcuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSIyMDIiIHk9IjIwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNjNDdhNWEiLz48cG9seWdvbiBwb2ludHM9IjE5OCwyMDAgMjUyLjAsMTY2IDMwNiwyMDAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSIyMTguMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIyNjIuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIyMTguMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIyNjIuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIyNDMuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSIzMDgiIHk9IjIwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiM5YzVhNDUiLz48cG9seWdvbiBwb2ludHM9IjMwNCwyMDAgMzU4LjAsMTY2IDQxMiwyMDAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSIzMjQuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzNjguMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzMjQuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzNjguMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzNDkuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI0MTQiIHk9IjIwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNiNTY0NGEiLz48cG9seWdvbiBwb2ludHM9IjQxMCwyMDAgNDY0LjAsMTY2IDUxOCwyMDAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSI0MzAuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI0NzQuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI0MzAuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI0NzQuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI0NTUuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI1MjAiIHk9IjIwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNhOTU3M2YiLz48cG9seWdvbiBwb2ludHM9IjUxNiwyMDAgNTcwLjAsMTY2IDYyNCwyMDAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSI1MzYuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1ODAuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1MzYuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1ODAuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1NjEuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI2MjYiIHk9IjIwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNjNDdhNWEiLz48cG9seWdvbiBwb2ludHM9IjYyMiwyMDAgNjc2LjAsMTY2IDczMCwyMDAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSI2NDIuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2ODYuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2NDIuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2ODYuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2NjcuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI3MzIiIHk9IjIwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiM5YzVhNDUiLz48cG9seWdvbiBwb2ludHM9IjcyOCwyMDAgNzgyLjAsMTY2IDgzNiwyMDAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSI3NDguMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI3OTIuMCIgeT0iMjE4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI3NDguMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI3OTIuMCIgeT0iMjYwLjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIzLjgwOTUyMzgwOTUyMzgxIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI3NzMuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB5PSIzMDAiIHdpZHRoPSI3ODAiIGhlaWdodD0iMTQwIiBmaWxsPSIjNmE3NDZmIi8+PHJlY3QgeT0iMzAwIiB3aWR0aD0iNzgwIiBoZWlnaHQ9IjUiIGZpbGw9IiNkOWQ2Y2IiLz48cmVjdCB4PSIzMCIgeT0iMzYwIiB3aWR0aD0iNjAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNmMWVkZTAiLz48cmVjdCB4PSIxNjAiIHk9IjM2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjZjFlZGUwIi8+PHJlY3QgeD0iMjkwIiB5PSIzNjAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iI2YxZWRlMCIvPjxyZWN0IHg9IjQyMCIgeT0iMzYwIiB3aWR0aD0iNjAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNmMWVkZTAiLz48cmVjdCB4PSI1NTAiIHk9IjM2MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjZjFlZGUwIi8+PHJlY3QgeD0iNjgwIiB5PSIzNjAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iI2YxZWRlMCIvPjxyZWN0IHg9Ijg2IiB5PSIyNjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjQwIiBmaWxsPSIjNWE0NjMwIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSIyNDAiIHI9IjM0IiBmaWxsPSIjNGY3YTVjIi8+PGNpcmNsZSBjeD0iNjgiIGN5PSIyNTQiIHI9IjIyIiBmaWxsPSIjNWU4YjY5Ii8+PGNpcmNsZSBjeD0iMTE0IiBjeT0iMjUyIiByPSIyNCIgZmlsbD0iIzQ1NmU1MiIvPjxyZWN0IHg9IjY4NiIgeT0iMjYwIiB3aWR0aD0iOCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzVhNDYzMCIvPjxjaXJjbGUgY3g9IjY5MCIgY3k9IjI0MCIgcj0iMzQiIGZpbGw9IiM0ZjdhNWMiLz48Y2lyY2xlIGN4PSI2NjgiIGN5PSIyNTQiIHI9IjIyIiBmaWxsPSIjNWU4YjY5Ii8+PGNpcmNsZSBjeD0iNzE0IiBjeT0iMjUyIiByPSIyNCIgZmlsbD0iIzQ1NmU1MiIvPjxwYXRoIGQ9Ik0wIDU4NSBMMCAzOTAgUTM5MCAzMzAgNzgwIDM5MCBMNzgwIDU4NSBaIiBmaWxsPSIjMWQyOTI2Ii8+PHBhdGggZD0iTTAgNDEwIFEzOTAgMzUwIDc4MCA0MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJlM2QzOCIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHJlY3QgeD0iMTIwIiB5PSI0MDIiIHdpZHRoPSIxNTAiIGhlaWdodD0iNzAiIHJ4PSIxNCIgZmlsbD0iIzBmMWExNyIvPjxjaXJjbGUgY3g9IjE3MCIgY3k9IjQzNyIgcj0iMjIiIGZpbGw9IiMyMjNhMzMiIHN0cm9rZT0iI2UzYTY0YiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMjI1IiBjeT0iNDM3IiByPSIxNiIgZmlsbD0iIzIyM2EzMyIgc3Ryb2tlPSIjN2Q4ZDg2IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSI1NjAiIHI9IjE1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGYxYTE3IiBzdHJva2Utd2lkdGg9IjMwIi8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iNTYwIiByPSIxNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJjM2QzNyIgc3Ryb2tlLXdpZHRoPSIzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0yKSIvPjxyZWN0IHg9IjIzOCIgeT0iMzk1IiB3aWR0aD0iMjQiIGhlaWdodD0iNjAiIGZpbGw9IiMwZjFhMTciLz48ZWxsaXBzZSBjeD0iMTcwIiBjeT0iNDcwIiByeD0iMjYiIHJ5PSIxOCIgZmlsbD0iI2Q5YTc3ZiIvPjxlbGxpcHNlIGN4PSIzMzAiIGN5PSI0NzAiIHJ4PSIyNiIgcnk9IjE4IiBmaWxsPSIjZDlhNzdmIi8+PC9zdmc+" alt="Illustrative UK right-hand-drive interior showing a learner driver with hands calm on the steering wheel on a quiet residential street" width="780" height="585" loading="lazy">
+            <span class="stage-tag"><em>01</em> Foundations</span>
+            <span class="photo-flag">Demo visual</span>
+          </div>
+          <div class="lesson-body">
+            <h3>Start with the basics</h3>
+            <p>Settle in comfortably without rushing. Get to know the cabin layout, steering, mirrors and smooth automatic braking before entering busy traffic.</p>
+            <ul class="lesson-points">
+              <li>Cockpit checks, seating and mirror routines</li>
+              <li>Smooth moving off and controlled stops</li>
+              <li>Quiet local street familiarity first</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-photo">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3ODAgNTg1IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzayIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2NmZTNlYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2ZWZlMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI3ODAiIGhlaWdodD0iNTg1IiBmaWxsPSJ1cmwoI3NrKSIvPjxyZWN0IHg9Ii0xMCIgeT0iMTYwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjkwIiBmaWxsPSIjYTk1NzNmIi8+PHBvbHlnb24gcG9pbnRzPSItMTQsMTYwIDQwLjAsMTI2IDk0LDE2MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjYuMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNTAuMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNi4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1MC4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzMS4wIiB5PSIyMTYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzE3M2IzMiIvPjxyZWN0IHg9Ijk2IiB5PSIxNjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iOTAiIGZpbGw9IiNiNTY0NGEiLz48cG9seWdvbiBwb2ludHM9IjkyLDE2MCAxNDYuMCwxMjYgMjAwLDE2MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjExMi4wIiB5PSIxNzguMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxNTYuMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMTEyLjAiIHk9IjIxNS4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMS40Mjg1NzE0Mjg1NzE0MjciIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjE1Ni4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxMzcuMCIgeT0iMjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSIyMDIiIHk9IjE2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI5MCIgZmlsbD0iI2M4OTQ2YSIvPjxwb2x5Z29uIHBvaW50cz0iMTk4LDE2MCAyNTIuMCwxMjYgMzA2LDE2MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjIxOC4wIiB5PSIxNzguMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIyNjIuMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMjE4LjAiIHk9IjIxNS4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMS40Mjg1NzE0Mjg1NzE0MjciIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjI2Mi4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIyNDMuMCIgeT0iMjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSIzMDgiIHk9IjE2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI5MCIgZmlsbD0iI2E5NTczZiIvPjxwb2x5Z29uIHBvaW50cz0iMzA0LDE2MCAzNTguMCwxMjYgNDEyLDE2MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjMyNC4wIiB5PSIxNzguMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzNjguMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMzI0LjAiIHk9IjIxNS4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMS40Mjg1NzE0Mjg1NzE0MjciIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjM2OC4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzNDkuMCIgeT0iMjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI0MTQiIHk9IjE2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI5MCIgZmlsbD0iI2I1NjQ0YSIvPjxwb2x5Z29uIHBvaW50cz0iNDEwLDE2MCA0NjQuMCwxMjYgNTE4LDE2MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjQzMC4wIiB5PSIxNzguMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI0NzQuMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNDMwLjAiIHk9IjIxNS4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMS40Mjg1NzE0Mjg1NzE0MjciIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjQ3NC4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI0NTUuMCIgeT0iMjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI1MjAiIHk9IjE2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI5MCIgZmlsbD0iI2M4OTQ2YSIvPjxwb2x5Z29uIHBvaW50cz0iNTE2LDE2MCA1NzAuMCwxMjYgNjI0LDE2MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjUzNi4wIiB5PSIxNzguMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1ODAuMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNTM2LjAiIHk9IjIxNS4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMS40Mjg1NzE0Mjg1NzE0MjciIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjU4MC4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1NjEuMCIgeT0iMjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI2MjYiIHk9IjE2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI5MCIgZmlsbD0iI2E5NTczZiIvPjxwb2x5Z29uIHBvaW50cz0iNjIyLDE2MCA2NzYuMCwxMjYgNzMwLDE2MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjY0Mi4wIiB5PSIxNzguMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2ODYuMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNjQyLjAiIHk9IjIxNS4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMS40Mjg1NzE0Mjg1NzE0MjciIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjY4Ni4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2NjcuMCIgeT0iMjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI3MzIiIHk9IjE2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI5MCIgZmlsbD0iI2I1NjQ0YSIvPjxwb2x5Z29uIHBvaW50cz0iNzI4LDE2MCA3ODIuMCwxMjYgODM2LDE2MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9Ijc0OC4wIiB5PSIxNzguMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI3OTIuMCIgeT0iMTc4LjAiIHdpZHRoPSIyNS4wIiBoZWlnaHQ9IjIxLjQyODU3MTQyODU3MTQyNyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNzQ4LjAiIHk9IjIxNS4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyMS40Mjg1NzE0Mjg1NzE0MjciIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9Ijc5Mi4wIiB5PSIyMTUuMCIgd2lkdGg9IjI1LjAiIGhlaWdodD0iMjEuNDI4NTcxNDI4NTcxNDI3IiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI3NzMuMCIgeT0iMjE2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB5PSIyNTAiIHdpZHRoPSI3ODAiIGhlaWdodD0iMzM1IiBmaWxsPSIjNmE3NDZmIi8+PHBvbHlnb24gcG9pbnRzPSIzMzAsMjUwIDQ1MCwyNTAgNzAwLDU4NSA4MCw1ODUiIGZpbGw9IiM1ODYyNWQiLz48ZWxsaXBzZSBjeD0iMzkwIiBjeT0iMzMwIiByeD0iMTUwIiByeT0iNDIiIGZpbGw9IiM1ODYyNWQiIHN0cm9rZT0iI2U4ZTRkNiIgc3Ryb2tlLXdpZHRoPSIzIi8+PGVsbGlwc2UgY3g9IjM5MCIgY3k9IjMyNiIgcng9IjgyIiByeT0iMjEiIGZpbGw9IiM2ZjlhNzMiLz48ZWxsaXBzZSBjeD0iMzkwIiBjeT0iMzE4IiByeD0iNjAiIHJ5PSIxNCIgZmlsbD0iIzdmYWU4NCIvPjxwYXRoIGQ9Ik0yNzAgNDcwIHEyMiAtMTAgNDQgMCIgc3Ryb2tlPSIjZjRmMGUwIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMzMwIDQ3MCBxMjIgLTEwIDQ0IDAiIHN0cm9rZT0iI2Y0ZjBlMCIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTM5MCA0NzAgcTIyIC0xMCA0NCAwIiBzdHJva2U9IiNmNGYwZTAiIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik00NTAgNDcwIHEyMiAtMTAgNDQgMCIgc3Ryb2tlPSIjZjRmMGUwIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiLz48bGluZSB4MT0iMjAwIiB5MT0iNTAwIiB4Mj0iNTgwIiB5Mj0iNTAwIiBzdHJva2U9IiNmNGYwZTAiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgMTAiLz48cmVjdCB4PSI3NiIgeT0iMjIwIiB3aWR0aD0iOCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzVhNDYzMCIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iMjAwIiByPSIzNCIgZmlsbD0iIzRmN2E1YyIvPjxjaXJjbGUgY3g9IjU4IiBjeT0iMjE0IiByPSIyMiIgZmlsbD0iIzVlOGI2OSIvPjxjaXJjbGUgY3g9IjEwNCIgY3k9IjIxMiIgcj0iMjQiIGZpbGw9IiM0NTZlNTIiLz48cmVjdCB4PSI2OTYiIHk9IjIyMCIgd2lkdGg9IjgiIGhlaWdodD0iNDAiIGZpbGw9IiM1YTQ2MzAiLz48Y2lyY2xlIGN4PSI3MDAiIGN5PSIyMDAiIHI9IjM0IiBmaWxsPSIjNGY3YTVjIi8+PGNpcmNsZSBjeD0iNjc4IiBjeT0iMjE0IiByPSIyMiIgZmlsbD0iIzVlOGI2OSIvPjxjaXJjbGUgY3g9IjcyNCIgY3k9IjIxMiIgcj0iMjQiIGZpbGw9IiM0NTZlNTIiLz48cG9seWdvbiBwb2ludHM9IjcwMCw0MjAgNzQwLDQyMCA3MjAsNDU1IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjMDM5MmIiIHN0cm9rZS13aWR0aD0iNiIvPjxyZWN0IHg9IjcxNyIgeT0iNDU1IiB3aWR0aD0iNiIgaGVpZ2h0PSI2MCIgZmlsbD0iIzc3NyIvPjwvc3ZnPg==" alt="Illustrative view from inside a UK right-hand-drive car approaching a suburban roundabout with give-way markings and brick houses" width="780" height="585" loading="lazy">
+            <span class="stage-tag"><em>02</em> Everyday roads</span>
+            <span class="photo-flag">Demo visual</span>
+          </div>
+          <div class="lesson-body">
+            <h3>Practise in real traffic</h3>
+            <p>Build steady judgement and forward planning across junctions, roundabouts, crossings and everyday East London road conditions.</p>
+            <ul class="lesson-points">
+              <li>Approach speeds, gap judgement and lane position</li>
+              <li>Roundabouts, pedestrian crossings and meeting traffic</li>
+              <li>Calm anticipation in busy stop-start flows</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-photo">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3ODAgNTg1IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzayIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q2ZTZlMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2ZWZlMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI3ODAiIGhlaWdodD0iNTg1IiBmaWxsPSJ1cmwoI3NrKSIvPjxyZWN0IHg9Ii0xMCIgeT0iMTcwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEzMCIgZmlsbD0iI2IwNjIzZiIvPjxwb2x5Z29uIHBvaW50cz0iLTE0LDE3MCA1MC4wLDEzNiAxMTQsMTcwIiBmaWxsPSIjNWI0YTQ2Ii8+PHJlY3QgeD0iNi4wIiB5PSIxODguMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2MC4wIiB5PSIxODguMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2LjAiIHk9IjI0NS4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjYwLjAiIHk9IjI0NS4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjQxLjAiIHk9IjI2NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjM0IiBmaWxsPSIjMTczYjMyIi8+PHJlY3QgeD0iMTE2IiB5PSIxNzAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTMwIiBmaWxsPSIjOWQ1YTQ4Ii8+PHBvbHlnb24gcG9pbnRzPSIxMTIsMTcwIDE3Ni4wLDEzNiAyNDAsMTcwIiBmaWxsPSIjNWI0YTQ2Ii8+PHJlY3QgeD0iMTMyLjAiIHk9IjE4OC4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjE4Ni4wIiB5PSIxODguMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIxMzIuMCIgeT0iMjQ1LjAiIHdpZHRoPSIzMC4wIiBoZWlnaHQ9IjMwLjk1MjM4MDk1MjM4MDk1MyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMTg2LjAiIHk9IjI0NS4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjE2Ny4wIiB5PSIyNjYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzE3M2IzMiIvPjxyZWN0IHg9IjI0MiIgeT0iMTcwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEzMCIgZmlsbD0iI2MyN2I1OCIvPjxwb2x5Z29uIHBvaW50cz0iMjM4LDE3MCAzMDIuMCwxMzYgMzY2LDE3MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjI1OC4wIiB5PSIxODguMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIzMTIuMCIgeT0iMTg4LjAiIHdpZHRoPSIzMC4wIiBoZWlnaHQ9IjMwLjk1MjM4MDk1MjM4MDk1MyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iMjU4LjAiIHk9IjI0NS4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjMxMi4wIiB5PSIyNDUuMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSIyOTMuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSIzNjgiIHk9IjE3MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMzAiIGZpbGw9IiNiMDYyM2YiLz48cG9seWdvbiBwb2ludHM9IjM2NCwxNzAgNDI4LjAsMTM2IDQ5MiwxNzAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSIzODQuMCIgeT0iMTg4LjAiIHdpZHRoPSIzMC4wIiBoZWlnaHQ9IjMwLjk1MjM4MDk1MjM4MDk1MyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNDM4LjAiIHk9IjE4OC4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjM4NC4wIiB5PSIyNDUuMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI0MzguMCIgeT0iMjQ1LjAiIHdpZHRoPSIzMC4wIiBoZWlnaHQ9IjMwLjk1MjM4MDk1MjM4MDk1MyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNDE5LjAiIHk9IjI2NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjM0IiBmaWxsPSIjMTczYjMyIi8+PHJlY3QgeD0iNDk0IiB5PSIxNzAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTMwIiBmaWxsPSIjOWQ1YTQ4Ii8+PHBvbHlnb24gcG9pbnRzPSI0OTAsMTcwIDU1NC4wLDEzNiA2MTgsMTcwIiBmaWxsPSIjNWI0YTQ2Ii8+PHJlY3QgeD0iNTEwLjAiIHk9IjE4OC4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjU2NC4wIiB5PSIxODguMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI1MTAuMCIgeT0iMjQ1LjAiIHdpZHRoPSIzMC4wIiBoZWlnaHQ9IjMwLjk1MjM4MDk1MjM4MDk1MyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNTY0LjAiIHk9IjI0NS4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjU0NS4wIiB5PSIyNjYiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzE3M2IzMiIvPjxyZWN0IHg9IjYyMCIgeT0iMTcwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEzMCIgZmlsbD0iI2MyN2I1OCIvPjxwb2x5Z29uIHBvaW50cz0iNjE2LDE3MCA2ODAuMCwxMzYgNzQ0LDE3MCIgZmlsbD0iIzViNGE0NiIvPjxyZWN0IHg9IjYzNi4wIiB5PSIxODguMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2OTAuMCIgeT0iMTg4LjAiIHdpZHRoPSIzMC4wIiBoZWlnaHQ9IjMwLjk1MjM4MDk1MjM4MDk1MyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNjM2LjAiIHk9IjI0NS4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9IjY5MC4wIiB5PSIyNDUuMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI2NzEuMCIgeT0iMjY2IiB3aWR0aD0iMTgiIGhlaWdodD0iMzQiIGZpbGw9IiMxNzNiMzIiLz48cmVjdCB4PSI3NDYiIHk9IjE3MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMzAiIGZpbGw9IiNiMDYyM2YiLz48cG9seWdvbiBwb2ludHM9Ijc0MiwxNzAgODA2LjAsMTM2IDg3MCwxNzAiIGZpbGw9IiM1YjRhNDYiLz48cmVjdCB4PSI3NjIuMCIgeT0iMTg4LjAiIHdpZHRoPSIzMC4wIiBoZWlnaHQ9IjMwLjk1MjM4MDk1MjM4MDk1MyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iODE2LjAiIHk9IjE4OC4wIiB3aWR0aD0iMzAuMCIgaGVpZ2h0PSIzMC45NTIzODA5NTIzODA5NTMiIHJ4PSIyIiBmaWxsPSIjZjRlY2Q4IiBvcGFjaXR5PSIuOSIvPjxyZWN0IHg9Ijc2Mi4wIiB5PSIyNDUuMCIgd2lkdGg9IjMwLjAiIGhlaWdodD0iMzAuOTUyMzgwOTUyMzgwOTUzIiByeD0iMiIgZmlsbD0iI2Y0ZWNkOCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI4MTYuMCIgeT0iMjQ1LjAiIHdpZHRoPSIzMC4wIiBoZWlnaHQ9IjMwLjk1MjM4MDk1MjM4MDk1MyIgcng9IjIiIGZpbGw9IiNmNGVjZDgiIG9wYWNpdHk9Ii45Ii8+PHJlY3QgeD0iNzk3LjAiIHk9IjI2NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjM0IiBmaWxsPSIjMTczYjMyIi8+PHJlY3QgeT0iMzAwIiB3aWR0aD0iNzgwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjYTdiMGE4Ii8+PHJlY3QgeT0iMzMwIiB3aWR0aD0iNzgwIiBoZWlnaHQ9IjI1NSIgZmlsbD0iIzYyNmM2NyIvPjxyZWN0IHk9IjMzMCIgd2lkdGg9Ijc4MCIgaGVpZ2h0PSI1IiBmaWxsPSIjZDlkNmNiIi8+PHJlY3QgeD0iNDAiIHk9IjQ0MCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjZjFlZGUwIiBvcGFjaXR5PSIuNyIvPjxyZWN0IHg9IjQzMCIgeT0iNDQwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjUiIGZpbGw9IiNmMWVkZTAiIG9wYWNpdHk9Ii43Ii8+PHJlY3QgeD0iNjAiIHk9IjUwMCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZjFlZGUwIiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSIyMzAiIHk9IjUwMCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZjFlZGUwIiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSI0MDAiIHk9IjUwMCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZjFlZGUwIiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSI1NzAiIHk9IjUwMCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZjFlZGUwIiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSI2NS4yIiB5PSIyODIuMCIgd2lkdGg9IjkuNiIgaGVpZ2h0PSI0OC4wIiBmaWxsPSIjNWE0NjMwIi8+PGNpcmNsZSBjeD0iNzAiIGN5PSIyNTguMCIgcj0iNDAuOCIgZmlsbD0iIzRmN2E1YyIvPjxjaXJjbGUgY3g9IjQzLjYiIGN5PSIyNzQuOCIgcj0iMjYuNCIgZmlsbD0iIzVlOGI2OSIvPjxjaXJjbGUgY3g9Ijk4LjgiIGN5PSIyNzIuNCIgcj0iMjguNzk5OTk5OTk5OTk5OTk3IiBmaWxsPSIjNDU2ZTUyIi8+PHJlY3QgeD0iNzE1LjIiIHk9IjI4Mi4wIiB3aWR0aD0iOS42IiBoZWlnaHQ9IjQ4LjAiIGZpbGw9IiM1YTQ2MzAiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSIyNTguMCIgcj0iNDAuOCIgZmlsbD0iIzRmN2E1YyIvPjxjaXJjbGUgY3g9IjY5My42IiBjeT0iMjc0LjgiIHI9IjI2LjQiIGZpbGw9IiM1ZThiNjkiLz48Y2lyY2xlIGN4PSI3NDguOCIgY3k9IjI3Mi40IiByPSIyOC43OTk5OTk5OTk5OTk5OTciIGZpbGw9IiM0NTZlNTIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MDAgNDMwKSBzY2FsZSgwLjk1KSI+PGVsbGlwc2UgY3g9IjAiIGN5PSI2MiIgcng9IjE1MCIgcnk9IjEwIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMTgiLz48cGF0aCBkPSJNLTE0MCA1MCBMLTE0MCAxMCBRLTEzNiAtNCAtMTEwIC04IEwtNzAgLTEyIFEtNTAgLTQ4IC0xMCAtNTAgTDYwIC01MCBROTUgLTQ4IDExMCAtMTIgTDEzNSAtNiBRMTQ4IDAgMTQ4IDE0IEwxNDggNTAgWiIgZmlsbD0iI2M5Y2VkMSIvPjxwYXRoIGQ9Ik0tNTggLTEwIFEtNDIgLTQwIC04IC00MiBMMjAgLTQyIEwyMCAtMTAgWiIgZmlsbD0iIzhmYjBiZCIvPjxwYXRoIGQ9Ik0zMCAtNDIgTDU4IC00MiBRODQgLTQwIDk2IC0xMCBMMzAgLTEwIFoiIGZpbGw9IiM4ZmIwYmQiLz48cmVjdCB4PSItMTQwIiB5PSI0MCIgd2lkdGg9IjI4OCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzhhOTI5NiIvPjxjaXJjbGUgY3g9Ii04MiIgY3k9IjUyIiByPSIyNiIgZmlsbD0iIzFiMjQyMSIvPjxjaXJjbGUgY3g9Ii04MiIgY3k9IjUyIiByPSIxMiIgZmlsbD0iI2I5YmZjMiIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iNTIiIHI9IjI2IiBmaWxsPSIjMWIyNDIxIi8+PGNpcmNsZSBjeD0iODgiIGN5PSI1MiIgcj0iMTIiIGZpbGw9IiNiOWJmYzIiLz48cmVjdCB4PSIxMzYiIHk9IjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmNmQ5OGEiLz48L2c+PC9zdmc+" alt="Illustrative view of a compact silver hatchback neatly parallel parked on a leafy East London Victorian terrace street" width="780" height="585" loading="lazy">
+            <span class="stage-tag"><em>03</em> Test readiness</span>
+            <span class="photo-flag">Demo visual</span>
+          </div>
+          <div class="lesson-body">
+            <h3>Prepare for your test</h3>
+            <p>Bring everything together with focused practice on manoeuvres, independent driving and any specific road situations needing extra confidence.</p>
+            <ul class="lesson-points">
+              <li>Parallel parking, bay parking and pull-up routines</li>
+              <li>Following signs and independent navigation</li>
+              <li>Honest feedback on areas to sharpen before booking</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="pathways" aria-label="Lesson enquiry options">
+        <div class="pathways-label">
+          <h3>Enquire for your situation</h3>
+          <p>Select an option to pre-fill the demo enquiry form below.</p>
+        </div>
+        <div class="pathway-grid">
+          <div class="pathway-card">
+            <div>
+              <strong>Complete beginners</strong>
+              <p>Never driven before? Start on quieter roads and agree your pace from day one.</p>
+            </div>
+            <a class="text-link prefill-trigger" href="#enquiry" data-experience="Complete beginner" data-lesson="First lesson">Ask as a beginner &rarr;</a>
+          </div>
+          <div class="pathway-card">
+            <div>
+              <strong>Nervous or returning learners</strong>
+              <p>Share any worries beforehand so the instructor can plan a calm, supportive restart.</p>
+            </div>
+            <a class="text-link prefill-trigger" href="#enquiry" data-experience="Returning after a break" data-lesson="First lesson">Plan a calm return &rarr;</a>
+          </div>
+          <div class="pathway-card">
+            <div>
+              <strong>Some previous lessons</strong>
+              <p>Switching to automatic or picking up where you left off with a new instructor.</p>
+            </div>
+            <a class="text-link prefill-trigger" href="#enquiry" data-experience="Some previous lessons" data-lesson="Single lesson">Continue your progress &rarr;</a>
+          </div>
+          <div class="pathway-card">
+            <div>
+              <strong>Preparing for a test</strong>
+              <p>Work on specific weak spots, manoeuvres or confidence before your practical test.</p>
+            </div>
+            <a class="text-link prefill-trigger" href="#enquiry" data-experience="Preparing for my test" data-lesson="5-hour package">Ask about test prep &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTOR & VEHICLE INTRODUCTION -->
+  <section class="band-sage" id="instructor">
+    <div class="wrap instructor-grid">
+      <div class="cabin-frame">
+        <div class="cabin-img-wrap">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgNjMwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFkMjkyNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMjkyMyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJrbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJiM2EzNSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM0NjU4NGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYzI4MjUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODQwIiBoZWlnaHQ9IjYzMCIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB4PSIyMTAiIHk9IjcwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjQ3MCIgcng9IjMwIiBmaWxsPSIjMGIxNTEyIiBzdHJva2U9IiMyZTNkMzgiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjI3MCIgeT0iMTEwIiB3aWR0aD0iNTAiIGhlaWdodD0iMzkwIiByeD0iMjUiIGZpbGw9IiMwNTBiMDkiLz48dGV4dCB4PSIxNzAiIHk9IjE3MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNlM2E2NGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlA8L3RleHQ+PHRleHQgeD0iMTcwIiB5PSIyNjAiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQ2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZThlNGQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SPC90ZXh0Pjx0ZXh0IHg9IjE3MCIgeT0iMzUwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2U4ZTRkNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TjwvdGV4dD48dGV4dCB4PSIxNzAiIHk9IjQ0MCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM2ZmNmOTciIHRleHQtYW5jaG9yPSJtaWRkbGUiPkQ8L3RleHQ+PHJlY3QgeD0iMjYyIiB5PSIzOTUiIHdpZHRoPSI2NiIgaGVpZ2h0PSIxMzAiIHJ4PSIyNCIgZmlsbD0idXJsKCNrbikiIHN0cm9rZT0iIzVmNzI2YSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMjc2IiB5PSI0MTAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMDAiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSIyNzgiIHk9IjUwMCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjYwIiByeD0iNiIgZmlsbD0iIzFjMjgyNSIvPjxyZWN0IHg9IjQ3MCIgeT0iMTUwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4MCIgcng9IjI2IiBmaWxsPSIjMTMyMDFjIiBzdHJva2U9IiMyZTNkMzgiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjI0MCIgcj0iMzgiIGZpbGw9IiMyMjNhMzMiIHN0cm9rZT0iI2UzYTY0YiIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iNjgwIiBjeT0iMjQwIiByPSIzOCIgZmlsbD0iIzIyM2EzMyIgc3Ryb2tlPSIjN2Q4ZDg2IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSI1MjAiIHk9IjM5NSIgd2lkdGg9IjIzMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMCIgZmlsbD0iIzEzMjAxYyIgc3Ryb2tlPSIjMmUzZDM4IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" alt="Illustrative close-up of a clean UK right-hand-drive automatic transmission gear selector marked P, R, N, D" width="840" height="630" loading="lazy">
+          <span class="photo-flag">Illustrative cabin photo</span>
+        </div>
+        <div class="cabin-caption">
+          <div>
+            <strong>Automatic tuition showcase</strong><br>
+            Illustrative interior photo only—replace with approved photos of Abiha Driving School's actual lesson car before launch.
+          </div>
+          <span class="demo-pill">Placeholder</span>
+        </div>
+      </div>
+
+      <div class="instructor-card">
+        <div class="instructor-identity">
+          <div class="portrait-placeholder" aria-hidden="true" title="Approved instructor portrait placeholder">AD</div>
+          <div>
+            <div class="eyebrow">Instructor &amp; car</div>
+            <h2>Your instructor profile</h2>
+            <p>Portrait, bio &amp; verified details to be added before launch</p>
+          </div>
+        </div>
+        <p class="instructor-copy">
+          Learning to drive works best when you feel comfortable asking questions and clear about what happens next. In the live website, this section will introduce your instructor personally—sharing their approved photograph, real DVSA registration details, teaching style and exact automatic vehicle specifications.
+        </p>
+        <dl class="spec-list" aria-label="Unconfirmed instructor and vehicle details">
+          <div class="spec-item">
+            <dt>Instructor name</dt>
+            <dd>To be confirmed</dd>
+          </div>
+          <div class="spec-item">
+            <dt>DVSA ADI status &amp; grade</dt>
+            <dd>To be confirmed</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Languages spoken</dt>
+            <dd>To be confirmed</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Vehicle &amp; dual controls</dt>
+            <dd>To be confirmed</dd>
+          </div>
+        </dl>
+        <div class="instructor-foot">
+          <span class="demo-pill">No invented credentials or reviews</span>
+          <a class="text-link" href="#enquiry">Ask the instructor directly &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="band-paper" id="prices">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <div class="eyebrow">Lesson pricing</div>
+          <h2>Simple, transparent demo packages.</h2>
+          <p>These figures are illustrative placeholders carried over from the V2 concept demo. Confirm final rates, lesson duration, payment terms and availability with Abiha Driving School before publication.</p>
+        </div>
+        <span class="demo-pill">Illustrative demo rates — not confirmed</span>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-top">
+            <span class="price-tier">Flexible start</span>
+          </div>
+          <h3>Single lesson</h3>
+          <div class="price-amount tabular"><sup>&pound;</sup>38</div>
+          <div class="price-unit">Lesson length to be confirmed</div>
+          <p class="price-desc">A straightforward option for an introductory session or focused one-off practice.</p>
+          <hr class="price-divider">
+          <ul class="price-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Automatic-focused demo option</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Availability confirmed by arrangement</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>No online payment taken here</span>
+            </li>
+          </ul>
+          <a class="btn btn-outline prefill-trigger" href="#enquiry" data-lesson="Single lesson">Ask about a single lesson</a>
+          <div class="price-flag">Illustrative price &mdash; not confirmed</div>
+        </article>
+
+        <article class="price-card featured">
+          <div class="price-top">
+            <span class="price-tier">Mid-length block</span>
+            <span class="price-badge">Package option</span>
+          </div>
+          <h3>5-hour package</h3>
+          <div class="price-amount tabular"><sup>&pound;</sup>180</div>
+          <div class="price-unit tabular">Equivalent to &pound;36/hr (illustrative)</div>
+          <p class="price-desc">A balanced short block to build steady momentum and consistent driving routines.</p>
+          <hr class="price-divider">
+          <ul class="price-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Session split &amp; schedule agreed directly</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Block terms &amp; expiry to be confirmed</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Suited to steady weekly progress</span>
+            </li>
+          </ul>
+          <a class="btn btn-amber prefill-trigger" href="#enquiry" data-lesson="5-hour package">Ask about the 5-hour package</a>
+          <div class="price-flag">Illustrative price &mdash; not confirmed</div>
+        </article>
+
+        <article class="price-card">
+          <div class="price-top">
+            <span class="price-tier">Extended block</span>
+          </div>
+          <h3>10-hour package</h3>
+          <div class="price-amount tabular"><sup>&pound;</sup>350</div>
+          <div class="price-unit tabular">Equivalent to &pound;35/hr (illustrative)</div>
+          <p class="price-desc">More dedicated time behind the wheel to practise roads, manoeuvres and independent driving.</p>
+          <hr class="price-divider">
+          <ul class="price-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Session split &amp; schedule agreed directly</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Block terms &amp; expiry to be confirmed</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Suited to structured skill building</span>
+            </li>
+          </ul>
+          <a class="btn btn-outline prefill-trigger" href="#enquiry" data-lesson="10-hour package">Ask about the 10-hour package</a>
+          <div class="price-flag">Illustrative price &mdash; not confirmed</div>
+        </article>
+      </div>
+
+      <div class="pricing-disclaimer">
+        <div>
+          <strong>Before booking any package:</strong> Confirm current lesson rates, minimum session length, cancellation notice policy, block validity, and whether test-day car use is offered and priced separately.
+        </div>
+        <a class="text-link" href="#faq">Read pricing FAQs &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW BOOKING WORKS -->
+  <section class="band-chalk" id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Booking journey</div>
+        <h2>What happens after you get in touch?</h2>
+        <p>A straightforward, low-pressure sequence so you can confirm every detail directly before committing to a lesson.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num tabular" aria-hidden="true">1</div>
+          <div>
+            <h3>Send a quick enquiry</h3>
+            <p>Share your postcode or area, driving experience and preferred days. You can simply ask a question first.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num tabular" aria-hidden="true">2</div>
+          <div>
+            <h3>Confirm details directly</h3>
+            <p>Discuss your starting point, confirm current prices, check real availability and agree a convenient meeting point.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num tabular" aria-hidden="true">3</div>
+          <div>
+            <h3>Arrange your first lesson</h3>
+            <p>Only once you are happy with the plan, schedule and terms do you confirm your first session directly with the instructor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCAL EAST LONDON SERVICE AREA -->
+  <section class="band-sage" id="areas">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <div class="eyebrow">Local coverage</div>
+          <h2>East London demo areas.</h2>
+          <p>The locations and postcode prefixes below are placeholders illustrating how a local area checker works. Exact service coverage, home pickup and local test-centre routes must be confirmed before launch.</p>
+        </div>
+        <span class="demo-pill">Placeholder coverage list</span>
+      </div>
+
+      <div class="areas-grid">
+        <div class="checker-card">
+          <h3>Check a demo postcode</h3>
+          <p>Try an example prefix such as <strong>IG1</strong>, <strong>IG11</strong>, <strong>E6</strong>, <strong>E15</strong> or <strong>RM9</strong>, or select an area below.</p>
+          <form class="postcode-form" id="postcode-form" novalidate>
+            <label class="sr-only" for="postcode-input">Enter a postcode prefix to check demo coverage</label>
+            <input id="postcode-input" name="postcode" type="text" maxlength="10" placeholder="e.g. IG1 or Stratford" autocomplete="off">
+            <button class="btn btn-green" type="submit">Check area</button>
+          </form>
+          <div class="postcode-result" id="postcode-result" role="status" aria-live="polite"></div>
+
+          <div class="area-chips">
+            <span class="area-chips-label">Illustrative areas (click to preview)</span>
+            <div class="chip-list">
+              <button class="area-chip" type="button" data-area="Ilford" data-code="IG1">Ilford <small>IG1</small></button>
+              <button class="area-chip" type="button" data-area="Barking" data-code="IG11">Barking <small>IG11</small></button>
+              <button class="area-chip" type="button" data-area="East Ham" data-code="E6">East Ham <small>E6</small></button>
+              <button class="area-chip" type="button" data-area="Stratford" data-code="E15">Stratford <small>E15</small></button>
+              <button class="area-chip" type="button" data-area="Dagenham" data-code="RM9">Dagenham <small>RM9</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <svg viewBox="0 0 600 380" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title">Schematic diagram of illustrative East London demo areas</title>
+            <desc id="map-desc">Simplified non-scale vector diagram showing placeholder locations Stratford, East Ham, Ilford, Barking and Dagenham along East London road corridors north of the River Thames.</desc>
+            <rect width="600" height="380" rx="14" fill="#f3f6f4"/>
+            <!-- Subtle urban grid -->
+            <g stroke="#e0e8e3" stroke-width="1">
+              <line x1="0" y1="60" x2="600" y2="60"/>
+              <line x1="0" y1="120" x2="600" y2="120"/>
+              <line x1="0" y1="180" x2="600" y2="180"/>
+              <line x1="0" y1="240" x2="600" y2="240"/>
+              <line x1="0" y1="300" x2="600" y2="300"/>
+              <line x1="100" y1="0" x2="100" y2="380"/>
+              <line x1="200" y1="0" x2="200" y2="380"/>
+              <line x1="300" y1="0" x2="300" y2="380"/>
+              <line x1="400" y1="0" x2="400" y2="380"/>
+              <line x1="500" y1="0" x2="500" y2="380"/>
+            </g>
+            <!-- River Thames schematic -->
+            <path d="M-10 315 C85 322, 130 278, 225 288 C315 298, 360 338, 465 326 C530 318, 565 300, 610 306 L610 390 L-10 390 Z" fill="#d3e3ea"/>
+            <path d="M-10 315 C85 322, 130 278, 225 288 C315 298, 360 338, 465 326 C530 318, 565 300, 610 306" fill="none" stroke="#9ab8c5" stroke-width="2"/>
+            <text x="275" y="348" fill="#4f6f7e" font-size="11" font-weight="700" letter-spacing="2.2" font-family="ui-sans-serif, system-ui, sans-serif">RIVER THAMES</text>
+
+            <!-- Soft green illustrative zone halo -->
+            <ellipse cx="325" cy="175" rx="220" ry="118" fill="rgba(23,59,50,.06)" stroke="#173b32" stroke-width="1.5" stroke-dasharray="6 6" opacity=".6"/>
+
+            <!-- Schematic road corridors (A12 / A406 / A13 directional lines) -->
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- A12 corridor -->
+              <path d="M35 190 Q140 165 250 130 T480 80 L575 68" stroke="#b9c9c0" stroke-width="5"/>
+              <path d="M35 190 Q140 165 250 130 T480 80 L575 68" stroke="#fff" stroke-width="2" stroke-dasharray="7 7"/>
+              <!-- A13 corridor -->
+              <path d="M40 265 Q165 245 275 235 T565 215" stroke="#b9c9c0" stroke-width="5"/>
+              <path d="M40 265 Q165 245 275 235 T565 215" stroke="#fff" stroke-width="2" stroke-dasharray="7 7"/>
+              <!-- A406 North Circular link -->
+              <path d="M275 24 L298 118 L285 205 L268 258" stroke="#c9d5ce" stroke-width="4"/>
+            </g>
+
+            <!-- Subtle corridor labels -->
+            <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#52645d">
+              <text x="165" y="135" transform="rotate(-17 165 135)">A12 corridor</text>
+              <text x="392" y="251" transform="rotate(-3 392 251)">A13 corridor</text>
+              <text x="292" y="54">A406</text>
+            </g>
+
+            <!-- Connecting route arcs between demo nodes -->
+            <path d="M135 195 L230 225 L345 198 L475 210" fill="none" stroke="#173b32" stroke-width="2" opacity=".35"/>
+            <path d="M135 195 L322 115 L345 198" fill="none" stroke="#173b32" stroke-width="2" opacity=".35"/>
+
+            <!-- Compass mark -->
+            <g transform="translate(546 44)" font-family="ui-sans-serif, system-ui, sans-serif">
+              <circle cx="0" cy="0" r="18" fill="#fff" stroke="#cad8cf" stroke-width="1.2"/>
+              <path d="M0 -11 L3.5 0 L0 -2 L-3.5 0 Z" fill="#173b32"/>
+              <path d="M0 11 L3.5 0 L0 2 L-3.5 0 Z" fill="#a8b8af"/>
+              <text x="0" y="-12.5" text-anchor="middle" font-size="7" font-weight="800" fill="#173b32" dy="-11"></text>
+            </g>
+            <text x="546" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#4a5752" font-family="ui-sans-serif, system-ui, sans-serif">N</text>
+
+            <!-- Demo header badge inside SVG -->
+            <g transform="translate(20 20)">
+              <rect width="206" height="28" rx="14" fill="#fbf2e1" stroke="#e4cea1"/>
+              <text x="14" y="18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#65430b">Schematic · Demo locations only</text>
+            </g>
+
+            <!-- Interactive Area Nodes -->
+            <g class="map-node" data-area="Stratford" data-code="E15" role="button" tabindex="0" aria-label="Select Stratford (E15) demo area">
+              <circle class="node-ring" cx="135" cy="195" r="13" fill="#173b32" stroke="#fff" stroke-width="3"/>
+              <circle cx="135" cy="195" r="4" fill="#fff"/>
+              <rect x="86" y="156" width="98" height="24" rx="12" fill="#fff" stroke="#cad8cf"/>
+              <text x="135" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#173b32" font-family="ui-sans-serif, system-ui, sans-serif">Stratford · E15</text>
+            </g>
+
+            <g class="map-node" data-area="East Ham" data-code="E6" role="button" tabindex="0" aria-label="Select East Ham (E6) demo area">
+              <circle class="node-ring" cx="230" cy="225" r="13" fill="#173b32" stroke="#fff" stroke-width="3"/>
+              <circle cx="230" cy="225" r="4" fill="#fff"/>
+              <rect x="180" y="245" width="100" height="24" rx="12" fill="#fff" stroke="#cad8cf"/>
+              <text x="230" y="261" text-anchor="middle" font-size="11" font-weight="700" fill="#173b32" font-family="ui-sans-serif, system-ui, sans-serif">East Ham · E6</text>
+            </g>
+
+            <g class="map-node" data-area="Ilford" data-code="IG1" role="button" tabindex="0" aria-label="Select Ilford (IG1) demo area">
+              <circle class="node-ring" cx="322" cy="115" r="13" fill="#173b32" stroke="#fff" stroke-width="3"/>
+              <circle cx="322" cy="115" r="4" fill="#fff"/>
+              <rect x="280" y="76" width="84" height="24" rx="12" fill="#fff" stroke="#cad8cf"/>
+              <text x="322" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#173b32" font-family="ui-sans-serif, system-ui, sans-serif">Ilford · IG1</text>
+            </g>
+
+            <g class="map-node" data-area="Barking" data-code="IG11" role="button" tabindex="0" aria-label="Select Barking (IG11) demo area">
+              <circle class="node-ring" cx="345" cy="198" r="13" fill="#173b32" stroke="#fff" stroke-width="3"/>
+              <circle cx="345" cy="198" r="4" fill="#fff"/>
+              <rect x="296" y="160" width="98" height="24" rx="12" fill="#fff" stroke="#cad8cf"/>
+              <text x="345" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#173b32" font-family="ui-sans-serif, system-ui, sans-serif">Barking · IG11</text>
+            </g>
+
+            <g class="map-node" data-area="Dagenham" data-code="RM9" role="button" tabindex="0" aria-label="Select Dagenham (RM9) demo area">
+              <circle class="node-ring" cx="475" cy="210" r="13" fill="#173b32" stroke="#fff" stroke-width="3"/>
+              <circle cx="475" cy="210" r="4" fill="#fff"/>
+              <rect x="420" y="172" width="110" height="24" rx="12" fill="#fff" stroke="#cad8cf"/>
+              <text x="475" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#173b32" font-family="ui-sans-serif, system-ui, sans-serif">Dagenham · RM9</text>
+            </g>
+          </svg>
+          <div class="map-caption">
+            <span>Simplified offline schematic &mdash; not to scale and not an external map embed.</span>
+            <strong>Click any node</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY-SAFE ENQUIRY FORM -->
+  <section class="band-paper" id="enquiry">
+    <div class="wrap enquiry-layout">
+      <div class="enquiry-info">
+        <div class="eyebrow">Enquiry &amp; booking</div>
+        <h2>Start with a simple question.</h2>
+        <p>Share a few details about what you are looking for. This form is set up as a low-pressure preview showing how learners will enquire once approved contact details are connected.</p>
+
+        <div class="privacy-box">
+          <strong>Demo mode &mdash; inactive &amp; privacy-safe</strong>
+          This form does not send emails, contact external servers, set cookies, or save anything to browser storage. Submitting simply previews the confirmation state locally.
+        </div>
+
+        <div class="contact-placeholders" aria-label="Placeholder contact methods">
+          <div class="contact-row">
+            <span>Phone / WhatsApp</span>
+            <code>+44 7XXX XXXXXX (placeholder)</code>
+          </div>
+          <div class="contact-row">
+            <span>Email address</span>
+            <code>Replace before launch</code>
+          </div>
+          <div class="contact-row">
+            <span>Enquiry response hours</span>
+            <code>To be confirmed</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" id="enquiry-card">
+        <div class="form-card-head">
+          <h3>Make a demo enquiry</h3>
+          <span class="transmission-lock">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Automatic (demo focus)
+          </span>
+        </div>
+
+        <form id="lesson-enquiry" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="enquiry-name">Your name</label>
+              <input id="enquiry-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex" aria-describedby="err-name" required>
+              <span class="field-error" id="err-name" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-contact">Phone, WhatsApp or email</label>
+              <input id="enquiry-contact" name="contact" type="text" autocomplete="off" placeholder="e.g. 07XXX XXXXXX or example@domain" aria-describedby="err-contact" required>
+              <span class="field-error" id="err-contact" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-area">Postcode or area</label>
+              <input id="enquiry-area" name="area" type="text" autocomplete="postal-code" placeholder="e.g. Ilford or IG1" aria-describedby="err-area" required>
+              <span class="field-error" id="err-area" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-availability">Preferred days / times <span class="opt">(optional)</span></label>
+              <input id="enquiry-availability" name="availability" type="text" placeholder="e.g. Weekday evenings or Saturdays">
+            </div>
+
+            <div class="field">
+              <label for="enquiry-experience">Driving experience</label>
+              <select id="enquiry-experience" name="experience" aria-describedby="err-experience" required>
+                <option value="">Choose one</option>
+                <option>Complete beginner</option>
+                <option>Some previous lessons</option>
+                <option>Returning after a break</option>
+                <option>Preparing for my test</option>
+              </select>
+              <span class="field-error" id="err-experience" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-lesson">Lesson interest</label>
+              <select id="enquiry-lesson" name="lesson" aria-describedby="err-lesson" required>
+                <option value="">Choose one</option>
+                <option>First lesson</option>
+                <option>Single lesson</option>
+                <option>5-hour package</option>
+                <option>10-hour package</option>
+                <option>Not sure yet &mdash; I have a question</option>
+              </select>
+              <span class="field-error" id="err-lesson" aria-live="polite"></span>
+            </div>
+
+            <div class="field full">
+              <label for="enquiry-message">Questions or notes <span class="opt">(optional)</span></label>
+              <textarea id="enquiry-message" name="message" placeholder="Ask about nervous driving, availability or anything else..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-amber" id="enquiry-submit" type="submit">Preview enquiry (demo only)</button>
+            <button class="btn btn-outline btn-sm" id="enquiry-reset" type="reset">Clear form</button>
+          </div>
+          <p class="form-disclaimer">Before launching on WordPress, connect an approved business contact channel, add a UK GDPR privacy policy link and verify anti-spam protection.</p>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          <noscript>
+            <p class="form-status visible"><strong>Demo only:</strong> JavaScript is disabled, so the preview validation is inactive. Nothing is sent or stored.</p>
+          </noscript>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="band-chalk" id="faq">
+    <div class="wrap faq-layout">
+      <div class="faq-intro">
+        <div class="eyebrow">FAQs</div>
+        <h2>Helpful answers before you enquire.</h2>
+        <p>Clear information about getting started, nervous driving, and which items in this demo still require confirmation from the business.</p>
+        <a class="btn btn-outline" href="#enquiry">Ask another question</a>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>Can I enquire if I have never driven before?</summary>
+          <div class="faq-answer">Yes. Mention that you are a complete beginner in your enquiry so the instructor can suggest an appropriate starting point and talk you through what to expect on a first lesson.</div>
+        </details>
+        <details>
+          <summary>What if I feel nervous about driving?</summary>
+          <div class="faq-answer">Let the instructor know what makes you feel anxious before your session. You can discuss quiet starting streets, lesson pacing and goals ahead of deciding whether to book.</div>
+        </details>
+        <details>
+          <summary>Do you offer manual lessons as well as automatic?</summary>
+          <div class="faq-answer">This V3 demo is written specifically for automatic driving lessons. Confirm with Abiha Driving School whether manual tuition or other lesson types are also offered before publishing.</div>
+        </details>
+        <details>
+          <summary>What vehicle and dual controls will be used?</summary>
+          <div class="faq-answer">Vehicle make, model, fuel/hybrid status, dual-control fitting and approved car photos are currently placeholders in this demo. These must be confirmed directly before launch.</div>
+        </details>
+        <details>
+          <summary>How do I check if my East London postcode is covered?</summary>
+          <div class="faq-answer">The postcode checker above uses illustrative East London demo areas only. Include your actual postcode in your enquiry so the instructor can confirm real pickup availability and a meeting point.</div>
+        </details>
+        <details>
+          <summary>Are the prices on this page confirmed?</summary>
+          <div class="faq-answer">No. Single lesson (&pound;38), 5-hour (&pound;180) and 10-hour (&pound;350) figures are illustrative demo placeholders only. Real rates, lesson durations, cancellation terms and test-day car use must be confirmed directly.</div>
+        </details>
+        <details>
+          <summary>Does submitting this form send or save my information?</summary>
+          <div class="faq-answer">No. This is an offline, privacy-safe concept demo. No data is transmitted to a server, stored in cookies or local storage, or linked to any payment provider.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="closing-cta" aria-label="Closing call to action">
+    <div class="wrap closing-inner">
+      <div>
+        <div class="eyebrow light">Ready to ask a question?</div>
+        <h2>Let's talk through your first automatic lesson.</h2>
+        <p>Preview the low-pressure enquiry form above or explore the illustrative packages and East London demo coverage.</p>
+      </div>
+      <div class="closing-actions">
+        <a class="btn btn-amber" href="#enquiry">Make a demo enquiry</a>
+        <a class="btn btn-ghost-light" href="#prices">View demo rates</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#225045"/>
+            <path d="M11 31L18.2 10.5C18.7 9.1 21.3 9.1 21.8 10.5L29 31" stroke="#f7f6f1" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20 15.5V19.5M20 23.5V27.5" stroke="#e3a64b" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20" cy="31" r="1.6" fill="#e3a64b"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Abiha</span>
+            <span class="brand-sub">Driving School</span>
+          </span>
+        </a>
+        <p class="footer-desc">Calm, step-by-step automatic driving lesson concept demo for East London. Final contact details, pricing, credentials, vehicle details and service coverage must be confirmed before launch.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#lessons">Lessons &amp; pathways</a></li>
+          <li><a href="#instructor">Instructor &amp; car</a></li>
+          <li><a href="#prices">Demo prices</a></li>
+          <li><a href="#steps">How it works</a></li>
+          <li><a href="#areas">Areas checker</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#enquiry">Make an enquiry</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Demo &amp; launch notice</h4>
+        <div class="footer-note-box">
+          <strong>Portfolio concept demo (v3)</strong>
+          No live bookings, payments, pass guarantees, fake reviews or unverified credentials are included. Add a UK Privacy Policy, Terms &amp; Cancellation Policy, and approved contact details before live WordPress deployment.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; Abiha Driving School &middot; Website concept demo (v3)</span>
+      <span>WhatsApp placeholder: +44 7XXX XXXXXX &middot; Zero external trackers</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Slim mobile sticky quick-action bar -->
+<div class="mobile-sticky" aria-label="Quick actions">
+  <a class="btn btn-outline" href="#prices">Demo rates</a>
+  <a class="btn btn-amber" href="#enquiry">Enquire</a>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // 1. Header scroll polish
+  const header = document.getElementById("site-header");
+  const updateHeader = () => {
+    header.classList.toggle("scrolled", window.scrollY > 12);
+  };
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  // 2. Accessible mobile drawer menu
+  const openBtn = document.getElementById("menu-open");
+  const closeBtn = document.getElementById("menu-close");
+  const drawer = document.getElementById("mobile-drawer");
+  const overlay = document.getElementById("drawer-overlay");
+  let lastFocused = null;
+
+  function openMenu() {
+    lastFocused = document.activeElement;
+    drawer.hidden = false;
+    overlay.hidden = false;
+    requestAnimationFrame(() => {
+      drawer.classList.add("is-open");
+      overlay.classList.add("is-open");
+    });
+    openBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+
+  function closeMenu(restoreFocus = false) {
+    drawer.classList.remove("is-open");
+    overlay.classList.remove("is-open");
+    openBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    window.setTimeout(() => {
+      if (!drawer.classList.contains("is-open")) {
+        drawer.hidden = true;
+        overlay.hidden = true;
+      }
+    }, 220);
+    if (restoreFocus && lastFocused) lastFocused.focus();
+  }
+
+  openBtn.addEventListener("click", openMenu);
+  closeBtn.addEventListener("click", () => closeMenu(true));
+  overlay.addEventListener("click", () => closeMenu(true));
+  drawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => closeMenu(false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+      closeMenu(true);
+    }
+  });
+
+  // 3. Interactive demo East London postcode checker & SVG map sync
+  const demoAreas = [
+    { name: "Ilford", code: "IG1", prefixes: ["IG1", "IG2", "IG3", "IG4", "IG5", "IG6"] },
+    { name: "Barking", code: "IG11", prefixes: ["IG11"] },
+    { name: "East Ham", code: "E6", prefixes: ["E6", "E13"] },
+    { name: "Stratford", code: "E15", prefixes: ["E15", "E20"] },
+    { name: "Dagenham", code: "RM9", prefixes: ["RM8", "RM9", "RM10"] }
+  ];
+
+  const postcodeForm = document.getElementById("postcode-form");
+  const postcodeInput = document.getElementById("postcode-input");
+  const postcodeResult = document.getElementById("postcode-result");
+  const areaChips = document.querySelectorAll(".area-chip");
+  const mapNodes = document.querySelectorAll(".map-node");
+  const enquiryAreaInput = document.getElementById("enquiry-area");
+
+  function setActiveArea(areaName) {
+    areaChips.forEach((chip) => {
+      chip.classList.toggle("is-active", chip.dataset.area === areaName);
+    });
+    mapNodes.forEach((node) => {
+      node.classList.toggle("is-active", node.dataset.area === areaName);
+    });
+  }
+
+  function renderAreaResult(isMatch, heading, detail, prefillValue) {
+    postcodeResult.className = "postcode-result visible " + (isMatch ? "match" : "unknown");
+    postcodeResult.textContent = "";
+
+    const strong = document.createElement("strong");
+    strong.textContent = heading;
+    const text = document.createElement("div");
+    text.textContent = detail;
+    postcodeResult.appendChild(strong);
+    postcodeResult.appendChild(text);
+
+    if (prefillValue) {
+      const actions = document.createElement("div");
+      actions.className = "result-actions";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "text-link";
+      btn.textContent = "Use \"" + prefillValue + "\" in enquiry form →";
+      btn.addEventListener("click", () => {
+        enquiryAreaInput.value = prefillValue;
+        clearFieldError("enquiry-area", "err-area");
+        document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
+        window.setTimeout(() => enquiryAreaInput.focus({ preventScroll: true }), 450);
+      });
+      actions.appendChild(btn);
+      postcodeResult.appendChild(actions);
+    }
+  }
+
+  function checkAreaQuery(raw) {
+    const cleaned = raw.trim().toUpperCase().replace(/\s+/g, " ");
+    if (!cleaned) {
+      setActiveArea(null);
+      renderAreaResult(false, "Please enter a postcode prefix or area name.", "For example: IG1, IG11, E6, E15, RM9 or Ilford.", "");
+      return;
+    }
+
+    const compact = cleaned.replace(/\s+/g, "");
+    // Resolve a postcode to its outward code before matching. This prevents
+    // IG1 from incorrectly matching IG11, while still accepting full postcodes.
+    const outwardMatch = compact.match(/^([A-Z]{1,2}\d[A-Z\d]?)(?:\d[A-Z]{2})?$/);
+    const outwardCode = outwardMatch ? outwardMatch[1] : compact;
+    let matched = demoAreas.find((area) =>
+      area.name.toUpperCase() === cleaned ||
+      area.prefixes.includes(outwardCode)
+    );
+
+    if (matched) {
+      setActiveArea(matched.name);
+      renderAreaResult(
+        true,
+        matched.name + " (" + matched.code + ") — included in demo placeholder list",
+        "Illustrative coverage only. Confirm exact pickup points and real availability directly with Abiha Driving School.",
+        matched.name + " (" + cleaned + ")"
+      );
+    } else {
+      setActiveArea(null);
+      renderAreaResult(
+        false,
+        "Not listed in this demo preview",
+        "Only 5 illustrative East London areas are loaded in this demo. Add \"" + raw.trim() + "\" to your enquiry to confirm whether your real postcode is covered.",
+        raw.trim()
+      );
+    }
+  }
+
+  postcodeForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    checkAreaQuery(postcodeInput.value);
+  });
+
+  function selectDemoArea(area, code) {
+    postcodeInput.value = code;
+    setActiveArea(area);
+    renderAreaResult(
+      true,
+      area + " (" + code + ") — included in demo placeholder list",
+      "Illustrative coverage only. Confirm exact pickup points and real availability directly with Abiha Driving School.",
+      area + " (" + code + ")"
+    );
+  }
+
+  areaChips.forEach((chip) => {
+    chip.addEventListener("click", () => selectDemoArea(chip.dataset.area, chip.dataset.code));
+  });
+
+  mapNodes.forEach((node) => {
+    node.addEventListener("click", () => selectDemoArea(node.dataset.area, node.dataset.code));
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectDemoArea(node.dataset.area, node.dataset.code);
+      }
+    });
+  });
+
+  // 4. Pre-fill enquiry triggers from pathways & pricing cards
+  const expSelect = document.getElementById("enquiry-experience");
+  const lessonSelect = document.getElementById("enquiry-lesson");
+
+  document.querySelectorAll(".prefill-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (trigger.dataset.experience) {
+        expSelect.value = trigger.dataset.experience;
+        clearFieldError("enquiry-experience", "err-experience");
+      }
+      if (trigger.dataset.lesson) {
+        lessonSelect.value = trigger.dataset.lesson;
+        clearFieldError("enquiry-lesson", "err-lesson");
+      }
+    });
+  });
+
+  // 5. Accessible privacy-safe demo enquiry validation & preview
+  const enquiryForm = document.getElementById("lesson-enquiry");
+  const formStatus = document.getElementById("form-status");
+  const resetBtn = document.getElementById("enquiry-reset");
+
+  const requiredFields = [
+    { id: "enquiry-name", errId: "err-name", message: "Please enter your name." },
+    { id: "enquiry-contact", errId: "err-contact", message: "Please enter a placeholder phone, WhatsApp or email." },
+    { id: "enquiry-area", errId: "err-area", message: "Please enter your postcode or area." },
+    { id: "enquiry-experience", errId: "err-experience", message: "Please choose your driving experience." },
+    { id: "enquiry-lesson", errId: "err-lesson", message: "Please select what you are interested in." }
+  ];
+
+  function clearFieldError(inputId, errId) {
+    const el = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (el) el.removeAttribute("aria-invalid");
+    if (err) err.textContent = "";
+  }
+
+  requiredFields.forEach(({ id, errId }) => {
+    const el = document.getElementById(id);
+    const evt = el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(evt, () => {
+      if (el.value.trim()) clearFieldError(id, errId);
+    });
+  });
+
+  enquiryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    let firstInvalid = null;
+
+    requiredFields.forEach(({ id, errId, message }) => {
+      const el = document.getElementById(id);
+      const err = document.getElementById(errId);
+      if (!el.value.trim()) {
+        el.setAttribute("aria-invalid", "true");
+        err.textContent = message;
+        if (!firstInvalid) firstInvalid = el;
+      } else {
+        clearFieldError(id, errId);
+      }
+    });
+
+    if (firstInvalid) {
+      formStatus.className = "form-status";
+      formStatus.textContent = "";
+      firstInvalid.focus();
+      return;
+    }
+
+    const nameVal = document.getElementById("enquiry-name").value.trim();
+    const areaVal = document.getElementById("enquiry-area").value.trim();
+    const expVal = expSelect.value;
+    const lessonVal = lessonSelect.value;
+    const availVal = document.getElementById("enquiry-availability").value.trim();
+
+    formStatus.textContent = "";
+    const heading = document.createElement("strong");
+    heading.textContent = "Preview working — nothing was sent or stored.";
+    const summary = document.createElement("p");
+    summary.textContent = "Thanks, " + nameVal + ". This is an inactive demo form, so your enquiry has NOT been transmitted to Abiha Driving School. In the live site, the summary below would be sent via an approved contact method:";
+
+    const list = document.createElement("ul");
+    [
+      "Area / postcode: " + areaVal,
+      "Experience: " + expVal,
+      "Interest: " + lessonVal + " (automatic demo focus)",
+      availVal ? "Preferred times: " + availVal : "Preferred times: Not specified"
+    ].forEach((line) => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      list.appendChild(li);
+    });
+
+    formStatus.appendChild(heading);
+    formStatus.appendChild(summary);
+    formStatus.appendChild(list);
+    formStatus.classList.add("visible");
+  });
+
+  resetBtn.addEventListener("click", () => {
+    requiredFields.forEach(({ id, errId }) => clearFieldError(id, errId));
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+  });
+})();
+</script>
+</body>
+</html>
